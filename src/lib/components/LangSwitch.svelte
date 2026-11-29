@@ -18,11 +18,14 @@
 
 <style>
   .switch {
+    margin-left: auto;
     display: inline-flex;
     align-items: center;
     min-height: var(--target);
     padding: 0 var(--s-3);
-    border: 2px solid var(--accent);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-size: var(--fs-sm);
     border-radius: var(--radius);
     font-weight: 600;
     text-decoration: none;
