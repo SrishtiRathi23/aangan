@@ -1,5 +1,6 @@
 import type { Content, Part } from '@google/genai';
 import { hourLabel, translator } from '$lib/i18n';
+import { roomName } from '$lib/plan/names';
 import { rankFixes } from '$lib/fixes/rank';
 import type { AiSource } from '$lib/schemas/ai';
 import type { Lang } from '$lib/schemas/home';
@@ -25,6 +26,7 @@ export function poochoContext(model: HomeModel | null, fixIds: readonly string[]
   if (!model) return { home: 'not set up' };
   const impact = impactWith(model, fixIds);
   const fixes = availableFixes(model.baseline, model.ctx);
+  const english = translator('en');
   return {
     place: model.home.place.name,
     outdoor: { pm25: model.air.pm25, band: model.air.band, stuck: model.air.stuck },
@@ -33,6 +35,7 @@ export function poochoContext(model: HomeModel | null, fixIds: readonly string[]
     tickedFixes: fixIds,
     rooms: impact.rooms.map((r) => ({
       roomId: r.id,
+      name: roomName(r, model.home.rooms, english),
       type: r.type,
       pm25Now: r.after,
       fixIds: fixes.filter((f) => f.roomId === r.id).map((f) => f.id)

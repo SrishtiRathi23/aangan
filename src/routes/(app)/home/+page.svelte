@@ -137,7 +137,13 @@
     {#if explained}
       <p class="headline">{explained.headline}</p>
       <ul class="rows">
-        {#each explained.rooms as room (room.roomId)}<li>{room.text}</li>{/each}
+        {#each explained.rooms as room (room.roomId)}
+          {@const match = store.home.rooms.find((r) => r.id === room.roomId)}
+          <li>
+            {#if match}<strong>{roomName(match, store.home.rooms, t)}:</strong>{/if}
+            {room.text}
+          </li>
+        {/each}
       </ul>
       <p class="small muted">
         {explained.source === 'gemini' ? t('common.aiNote') : t('common.fallbackNote')}

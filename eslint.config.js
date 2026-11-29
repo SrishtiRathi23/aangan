@@ -49,7 +49,11 @@ export default ts.config(
   },
   {
     files: ['**/*.test.ts', 'tests/**/*.ts'],
-    rules: { 'max-lines-per-function': 'off', 'max-lines': ['error', { max: 300 }] }
+    rules: {
+      'max-lines-per-function': 'off',
+      'max-lines': ['error', { max: 300 }],
+      '@typescript-eslint/no-non-null-assertion': 'off'
+    }
   },
   {
     // Copy and translation tables: long by nature, no logic.

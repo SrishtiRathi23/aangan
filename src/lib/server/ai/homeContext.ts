@@ -39,6 +39,7 @@ export function householdSummary(home: HomeProfile) {
     children: people.children,
     elders: people.elders,
     pets: people.pets,
-    someoneBreathless: people.sensitiveMember
+    /** Someone gets breathless on smoggy days (a standing sensitivity, not a current emergency). */
+    sensitiveOnSmoggyDays: people.sensitiveMember
   };
 }

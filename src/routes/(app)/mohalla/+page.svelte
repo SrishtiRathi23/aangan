@@ -102,7 +102,7 @@
       </button>
     </section>
     <p class="small muted no-print">
-      {draft.source === 'gemini' ? t('common.aiNote') : t('common.fallbackNote')}
+      {draft.source === 'gemini' ? t('common.aiDraftNote') : t('common.fallbackNote')}
     </p>
   {/if}
 </div>
