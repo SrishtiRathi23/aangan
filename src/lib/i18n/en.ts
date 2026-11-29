@@ -159,7 +159,8 @@ export const en = {
   'home.intro':
     'Each room shows its estimated PM2.5 while it is in use today. Pick a room to see the fixes that clean it fastest.',
   'home.plan': 'Floor plan of your home',
-  'home.roomButton': '{room}, about {pm} micrograms, {band}',
+  'home.roomDesc': 'About {pm} micrograms of PM2.5 per cubic metre, {band}.',
+  'home.was': 'was {pm}',
   'home.total': 'Whole home: {before} → {after} µg/m³ with your fixes ({n} ticked)',
   'home.totalNone': 'Whole home: about {pm} µg/m³. Tick fixes to see it drop.',
   'home.legend': 'Room colours',

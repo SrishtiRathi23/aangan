@@ -27,7 +27,12 @@
 </script>
 
 <div class="plan" style="aspect-ratio: {plan.width} / {plan.height}">
-  <svg viewBox="0 0 {plan.width} {plan.height}" aria-hidden="true" focusable="false">
+  <svg
+    viewBox="0 0 {plan.width} {plan.height}"
+    aria-hidden="true"
+    focusable="false"
+    preserveAspectRatio="none"
+  >
     {#each plan.rects as r (r.id)}
       <rect x={r.x} y={r.y} width={r.w} height={r.h} class="wall" vector-effect="non-scaling-stroke" />
       <line
@@ -54,19 +59,27 @@
           r.w,
           plan.width
         )}; height: {pct(r.h, plan.height)}"
-        aria-label={t('home.roomButton', { room: name, pm: result.after, band: t(`band.${band}`) })}
         aria-expanded={selected === r.id}
         aria-controls={selected === r.id ? 'room-sheet' : undefined}
+        aria-describedby="room-desc-{r.id}"
         data-room={r.id}
         onclick={() => onselect(r.id)}
       >
         <span class="name">{name}</span>
         <span class="pm num">{result.after}</span>
-        {#if result.after < result.before}<span class="was num">↓ {result.before}</span>{/if}
+        {#if result.after < result.before}
+          <span class="was num">{t('home.was', { pm: result.before })}</span>
+        {/if}
       </button>
     {/if}
   {/each}
 </div>
+<ul class="visually-hidden">
+  {#each results as result (result.id)}
+    {@const band = bandFor(result.after)}
+    <li id="room-desc-{result.id}">{t('home.roomDesc', { pm: result.after, band: t(`band.${band}`) })}</li>
+  {/each}
+</ul>
 
 <style>
   .plan {

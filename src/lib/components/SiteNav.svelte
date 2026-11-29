@@ -59,6 +59,7 @@
 
   li {
     flex: 1;
+    min-width: 0;
   }
 
   a {
@@ -66,7 +67,8 @@
     flex-direction: column;
     justify-content: center;
     min-height: 56px;
-    padding: var(--s-2);
+    padding: var(--s-2) 2px;
+    overflow-wrap: anywhere;
     color: var(--ink);
     text-align: center;
     text-decoration: none;

@@ -26,9 +26,11 @@ describe('FloorPlan', () => {
     const buttons = screen.getAllByRole('button');
     expect(buttons).toHaveLength(home.rooms.length);
     const kitchen = view.impact.rooms.find((r) => r.id === 'kitchen-1');
-    expect(
-      screen.getByRole('button', { name: new RegExp(`^Kitchen, about ${kitchen?.after} micrograms`) })
-    ).toBeTruthy();
+    const kitchenButton = screen.getByRole('button', { name: new RegExp(`^Kitchen ${kitchen?.after}`) });
+    const descId = kitchenButton.getAttribute('aria-describedby') ?? '';
+    expect(document.getElementById(descId)?.textContent).toMatch(
+      /micrograms of PM2.5 per cubic metre, (Severe|Very Poor)/
+    );
     buttons.forEach((b) => expect(b.getAttribute('aria-expanded')).toBe('false'));
   });
 
