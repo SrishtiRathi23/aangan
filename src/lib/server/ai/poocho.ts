@@ -6,7 +6,7 @@ import type { AiSource } from '#lib/schemas/ai.ts';
 import type { Lang } from '#lib/schemas/home.ts';
 import { availableFixes } from '#lib/fixes/catalogue.ts';
 import { householdSummary, impactWith, type HomeModel } from './homeContext';
-import { withTimeout, type GenAiPort, type GenerateRequest } from './port';
+import { AI_TIMEOUT_MS, withTimeout, type GenAiPort, type GenerateRequest } from './port';
 import { buildPoochoTurn, POOCHO_SYSTEM } from './prompts';
 import { POOCHO_TOOLS, runTool } from './tools';
 
@@ -130,7 +130,7 @@ export async function answerPoocho(
     }
     contents.push(first.content, toolTurn(first.functionCalls, args));
     const controller = new AbortController();
-    setTimeout(() => controller.abort(), 8_000).unref?.();
+    setTimeout(() => controller.abort(), AI_TIMEOUT_MS).unref?.();
     const final = port.stream({ ...base, contents, toolMode: 'none' }, controller.signal);
     return { stream: cappedStream(final, fallback), source: 'gemini' };
   } catch (error) {

@@ -28,7 +28,7 @@ What protects Aangan, and where to find it in the code. The reporting policy is 
 ## Abuse and cost control
 
 - Token-bucket rate limits per client IP and route group (`src/lib/server/rateLimit.ts`): Poocho 20 per 10 minutes, Explain/Mohalla 10 per 10 minutes, place search 30 per minute, air 60 per minute. Over the limit returns `429` with `Retry-After`. Buckets are per instance and capped at 10,000 keys; a multi-instance deployment would move them to Memorystore.
-- Gemini calls time out after 8 seconds; output tokens are capped; Poocho's streamed answer is cut at 1,200 characters on the server. Successful JSON results are cached for 30 minutes by SHA-256 of the input.
+- Gemini calls time out after 15 seconds (one fallback model is tried inside that budget); output tokens are capped; Poocho's streamed answer is cut at 1,200 characters on the server. Successful JSON results are cached for 30 minutes by SHA-256 of the input.
 - Cloud Run runs at most 3 instances.
 
 ## Prompt injection and model output

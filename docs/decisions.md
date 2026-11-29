@@ -18,12 +18,12 @@ Short records of the choices that shape the code. Each says what was decided, wh
 
 **Decision.** Gemini words the model's numbers ("Explain my home"), drafts community messages (Mohalla) and answers questions (Poocho). In Poocho, Gemini can call three tools (`simulate_fixes`, `room_status`, `today_air`) that run the same tested model on the server.
 **Why.** The assistant can answer "what if we skip the coil tonight?" with real numbers, while the numbers stay deterministic. One tool round, then the final answer streams with tools disabled.
-**Cost.** Two Gemini calls for a "what if" question. Both have an 8-second timeout and a fallback built from the model's own top fixes.
+**Cost.** Two Gemini calls for a "what if" question. Each has a 15-second budget (with the model fallback inside it) and a fallback built from the model's own top fixes.
 
 ## 4. Vertex AI with the service account, no API key
 
-**Decision.** `@google/genai` with `vertexai: true`, authenticated by Application Default Credentials (the Cloud Run service account, `roles/aiplatform.user`). Model `gemini-3.5-flash` in `asia-south1`, thinking level minimal.
-**Why.** No secret exists to leak: nothing in the repo, the image or the environment is a key. Mumbai keeps latency low for Indian users.
+**Decision.** `@google/genai` with `vertexai: true`, authenticated by Application Default Credentials (the Cloud Run service account, `roles/aiplatform.user`). Model `gemini-3.5-flash-lite` with `gemini-3.5-flash` as a one-shot fallback when the first model errors (quota, overload), on Vertex AI's `global` endpoint, thinking level minimal.
+**Why.** No secret exists to leak: nothing in the repo, the image or the environment is a key. On 29 Nov 2026 the regional `asia-south1` endpoint was overloaded (46 s answers, then 429 "resource exhausted") while `global` answered a Mohalla-sized JSON request in about 2 s with Flash-Lite and 3–6 s with Flash, so the app routes Gemini through `global` and keeps a second model ready.
 **Cost.** Local development needs `gcloud auth application-default login`; without a project configured, AI switches off and templates are used.
 
 ## 5. Valibot for every boundary

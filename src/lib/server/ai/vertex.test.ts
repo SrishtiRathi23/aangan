@@ -22,10 +22,16 @@ vi.stubEnv('GOOGLE_CLOUD_PROJECT', 'vendor-test-123');
 vi.stubEnv('GOOGLE_CLOUD_LOCATION', 'asia-south1');
 vi.stubEnv('AI_MODE', 'on');
 
-const { createVertexPort } = await import('./port');
+const { createVertexPort, withModelFallback } = await import('./port');
 const { getAiPort } = await import('./runtime');
 
-const cfg = { enabled: true, project: 'p-123456', location: 'asia-south1', model: 'gemini-3.5-flash' };
+const cfg = {
+  enabled: true,
+  project: 'p-123456',
+  location: 'global',
+  model: 'gemini-3.5-flash-lite',
+  fallbackModel: 'gemini-3.5-flash'
+};
 const req = {
   system: 's',
   contents: [{ role: 'user', parts: [{ text: 'hi' }] }],
@@ -42,7 +48,7 @@ describe('createVertexPort', () => {
     });
     const port = createVertexPort(cfg);
     const out = await port.generate(req, new AbortController().signal);
-    expect(sdk.options.at(-1)).toEqual({ vertexai: true, project: 'p-123456', location: 'asia-south1' });
+    expect(sdk.options.at(-1)).toEqual({ vertexai: true, project: 'p-123456', location: 'global' });
     expect(out).toEqual({
       text: 'answer',
       functionCalls: [
@@ -51,7 +57,7 @@ describe('createVertexPort', () => {
       ],
       content: { role: 'model', parts: [] }
     });
-    expect(sdk.generateContent.mock.calls[0]?.[0]).toMatchObject({ model: 'gemini-3.5-flash' });
+    expect(sdk.generateContent.mock.calls[0]?.[0]).toMatchObject({ model: 'gemini-3.5-flash-lite' });
   });
 
   it('handles empty responses and streams only text chunks', async () => {
@@ -72,6 +78,34 @@ describe('createVertexPort', () => {
     const parts: string[] = [];
     for await (const chunk of port.stream(req, new AbortController().signal)) parts.push(chunk);
     expect(parts.join('')).toBe('Hello');
+  });
+});
+
+describe('model fallback', () => {
+  it('retries once with the fallback model when the main model is overloaded', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    sdk.generateContent.mockReset();
+    sdk.generateContent
+      .mockRejectedValueOnce(new Error('429 Resource exhausted'))
+      .mockResolvedValueOnce({ text: 'from fallback', candidates: [] });
+    const out = await createVertexPort(cfg).generate(req, new AbortController().signal);
+    expect(out.text).toBe('from fallback');
+    expect(sdk.generateContent.mock.calls.map((c) => c[0].model)).toEqual([
+      'gemini-3.5-flash-lite',
+      'gemini-3.5-flash'
+    ]);
+  });
+
+  it('gives up after the last model, and does not retry once the time budget is spent', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    sdk.generateContent.mockReset();
+    sdk.generateContent.mockRejectedValue(new Error('503 overloaded'));
+    await expect(createVertexPort(cfg).generate(req, new AbortController().signal)).rejects.toThrow('503');
+    const spent = new AbortController();
+    spent.abort();
+    await expect(withModelFallback(['a', 'b'], spent.signal, async () => 'never')).rejects.toThrow(
+      'no model'
+    );
   });
 });
 

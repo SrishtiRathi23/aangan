@@ -46,7 +46,7 @@ Where to find the evidence for each scoring area. Impact levels are as read from
 1. **Home first.** Families in smog keep windows shut, so most of what they breathe is indoor air, often made worse by their own agarbatti, coils, cooking and sweeping. Aangan starts from the rooms, not from a city-wide AQI.
 2. **The model computes; Gemini explains and acts.** A small steady-state mass-balance model gives every number. Gemini words those numbers for the household, drafts community messages, and in Poocho decides which model tool to run. It never invents a figure.
 3. **Ranking that follows public-health practice.** For households with a breathless member, children or elders, kitchen and bedroom fixes come first; then source control (remove the smoke) before air cleaning (purifiers, sealing, airing); then the biggest drop; then the cheapest.
-4. **It always works.** Every Gemini feature has a fallback built from the same numbers (templates for explanations and Mohalla; the model's own top fixes for Poocho), used on timeout (8 s), error, invalid JSON or when AI is switched off.
+4. **It always works.** Every Gemini feature has a fallback built from the same numbers (templates for explanations and Mohalla; the model's own top fixes for Poocho), used on timeout (15 s), error, invalid JSON or when AI is switched off.
 
 ## How it works
 
@@ -60,7 +60,7 @@ Home: floor plan + model in the browser     · lang cookie · security headers (
 Today (SSR, works without JS) ────────────► /api/air ────┼─► src/lib/air: Open-Meteo air + weather
                                             /api/places ─┘   (parallel, 15 min cache, single-flight)
 "Explain my home" (form action) ──────────► ?/explain ──┐
-Mohalla (form action, works without JS) ──► ?/draft ────┼─► src/lib/server/ai ──► Gemini 3.5 Flash
+Mohalla (form action, works without JS) ──► ?/draft ────┼─► src/lib/server/ai ──► Gemini 3.5 Flash-Lite
 Poocho (streamed) ────────────────────────► /api/poocho ┘   Valibot-checked JSON    (Vertex AI, ADC)
                                                          tools → src/lib/model + src/lib/fixes
 ```
@@ -162,12 +162,12 @@ Deploy (Cloud Run, source build):
 ```bash
 gcloud run deploy aangan --source . --region asia-south1 --allow-unauthenticated \
   --service-account <runtime-sa-with-aiplatform.user> \
-  --set-env-vars AI_MODE=on,GOOGLE_CLOUD_PROJECT=<project>,GOOGLE_CLOUD_LOCATION=asia-south1,GEMINI_MODEL=gemini-3.5-flash
+  --set-env-vars AI_MODE=on,GOOGLE_CLOUD_PROJECT=<project>,GOOGLE_CLOUD_LOCATION=global,GEMINI_MODEL=gemini-3.5-flash-lite,GEMINI_FALLBACK_MODEL=gemini-3.5-flash
 ```
 
 ## Google services and Gen AI used
 
-- **Gemini 3.5 Flash on Vertex AI** (`@google/genai`, `vertexai: true`, Application Default Credentials):
+- **Gemini 3.5 Flash-Lite on Vertex AI** (global endpoint; Gemini 3.5 Flash as an automatic fallback model; `@google/genai`, `vertexai: true`, Application Default Credentials):
   1. **Poocho:** function calling over the room model (`simulate_fixes`, `room_status`, `today_air`), then a streamed answer in English or Hindi.
   2. **Explain my home:** structured JSON (`responseJsonSchema`) explaining each room's before/after numbers for this household.
   3. **Mohalla:** structured JSON with a WhatsApp message, notice and 5-item checklist in English or Hindi.

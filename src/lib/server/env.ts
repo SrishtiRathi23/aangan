@@ -4,7 +4,8 @@ const AiEnvSchema = v.object({
   AI_MODE: v.optional(v.picklist(['on', 'off']), 'on'),
   GOOGLE_CLOUD_PROJECT: v.optional(v.pipe(v.string(), v.regex(/^[a-z][a-z0-9-]{4,61}[a-z0-9]$/))),
   GOOGLE_CLOUD_LOCATION: v.optional(v.pipe(v.string(), v.regex(/^[a-z0-9-]{2,30}$/)), 'global'),
-  GEMINI_MODEL: v.optional(v.pipe(v.string(), v.regex(/^[a-z0-9.-]{3,60}$/)), 'gemini-3.5-flash')
+  GEMINI_MODEL: v.optional(v.pipe(v.string(), v.regex(/^[a-z0-9.-]{3,60}$/)), 'gemini-3.5-flash-lite'),
+  GEMINI_FALLBACK_MODEL: v.optional(v.pipe(v.string(), v.regex(/^[a-z0-9.-]{3,60}$/)), 'gemini-3.5-flash')
 });
 
 export interface AiConfig {
@@ -13,6 +14,8 @@ export interface AiConfig {
   project: string;
   location: string;
   model: string;
+  /** Tried once when the main model errors (quota, overload); empty to disable. */
+  fallbackModel: string;
 }
 
 /**
@@ -29,13 +32,20 @@ export function readAiConfig(env: Record<string, string | undefined>): AiConfig 
     console.warn(
       JSON.stringify({ msg: 'ai_config_invalid', fields: parsed.issues.map((i) => i.path?.[0]?.key) })
     );
-    return { enabled: false, project: '', location: 'global', model: 'gemini-3.5-flash' };
+    return {
+      enabled: false,
+      project: '',
+      location: 'global',
+      model: 'gemini-3.5-flash-lite',
+      fallbackModel: ''
+    };
   }
   const cfg = parsed.output;
   return {
     enabled: cfg.AI_MODE === 'on' && cfg.GOOGLE_CLOUD_PROJECT !== undefined,
     project: cfg.GOOGLE_CLOUD_PROJECT ?? '',
     location: cfg.GOOGLE_CLOUD_LOCATION,
-    model: cfg.GEMINI_MODEL
+    model: cfg.GEMINI_MODEL,
+    fallbackModel: cfg.GEMINI_FALLBACK_MODEL === cfg.GEMINI_MODEL ? '' : cfg.GEMINI_FALLBACK_MODEL
   };
 }
