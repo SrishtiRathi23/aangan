@@ -46,15 +46,33 @@ export class UpstreamError extends Error {
   override readonly name = 'UpstreamError';
 }
 
-/** GET a JSON document with a timeout and validate it against a schema. */
-async function getJson<S extends v.GenericSchema>(fetchFn: FetchFn, url: string, schema: S) {
-  let response: Response;
+const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
+/** Pause before the single retry of a rate-limited or failed upstream call. */
+export const RETRY_DELAY_MS = 400;
+
+/** One GET with a timeout; network failures become UpstreamError. */
+async function getOnce(fetchFn: FetchFn, url: string): Promise<Response> {
   try {
-    response = await fetchFn(url, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
+    return await fetchFn(url, { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
   } catch {
     throw new UpstreamError('Air data service did not respond.');
   }
-  if (!response.ok) throw new UpstreamError(`Air data service returned ${response.status}.`);
+}
+
+/**
+ * GET a JSON document with a timeout, retrying once on 429 or 5xx, and validate it against a schema.
+ * Failures are logged with the upstream host and status only (never coordinates).
+ */
+async function getJson<S extends v.GenericSchema>(fetchFn: FetchFn, url: string, schema: S) {
+  let response = await getOnce(fetchFn, url);
+  if (!response.ok && RETRYABLE_STATUS.has(response.status)) {
+    await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS));
+    response = await getOnce(fetchFn, url);
+  }
+  if (!response.ok) {
+    console.warn(JSON.stringify({ msg: 'upstream_error', host: new URL(url).host, status: response.status }));
+    throw new UpstreamError(`Air data service returned ${response.status}.`);
+  }
   const parsed = v.safeParse(schema, await response.json().catch(() => null));
   if (!parsed.success) throw new UpstreamError('Air data service returned an unexpected shape.');
   return parsed.output as v.InferOutput<S>;

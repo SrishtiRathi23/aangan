@@ -100,7 +100,8 @@ describe('getTodayAir', () => {
   it('fetches air and weather in parallel, summarises and caches', async () => {
     const fetchSpy = vi.fn(fakeFetch(openMeteoRoutes));
     const cache = new TtlCache<TodayAir>(60_000, 10);
-    const today = await getTodayAir(28.67, 77.45, fetchSpy as typeof fetch, cache);
+    const caches = { fresh: cache, lastGood: new TtlCache<TodayAir>(60_000, 10) };
+    const today = await getTodayAir(28.67, 77.45, fetchSpy as typeof fetch, caches);
     expect(today).toMatchObject({
       pm25: 212,
       band: 'very_poor',
@@ -110,16 +111,50 @@ describe('getTodayAir', () => {
       stuck: 'cold_calm'
     });
     expect(today.cleanest?.hour).toBe(14);
-    await getTodayAir(28.671, 77.449, fetchSpy as typeof fetch, cache);
+    await getTodayAir(28.671, 77.449, fetchSpy as typeof fetch, caches);
     expect(fetchSpy).toHaveBeenCalledTimes(2);
   });
 
   it('flags a severe day', async () => {
     const severe = { ...airResponse, current: { ...airResponse.current, pm2_5: 320 } };
     const routes = { ...openMeteoRoutes, 'https://air-quality-api.open-meteo.com': severe };
-    const today = await getTodayAir(1, 1, fakeFetch(routes), new TtlCache<TodayAir>(1000, 2));
+    const today = await getTodayAir(1, 1, fakeFetch(routes), {
+      fresh: new TtlCache<TodayAir>(1000, 2),
+      lastGood: new TtlCache<TodayAir>(1000, 2)
+    });
     expect(today.severe).toBe(true);
     expect(today.band).toBe('severe');
+  });
+});
+
+describe('resilience', () => {
+  it('retries once on 429 and succeeds', async () => {
+    let calls = 0;
+    const flaky = (async (input: RequestInfo | URL) => {
+      calls += 1;
+      if (calls === 1) return new Response('{}', { status: 429 });
+      return fakeFetch(openMeteoRoutes)(input);
+    }) as typeof fetch;
+    const air = await fetchAir(1, 2, flaky);
+    expect(air.pm25).toBe(212.4);
+    expect(calls).toBe(2);
+  });
+
+  it('serves the last good reading when Open-Meteo fails, and fails when there is none', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    let now = 0;
+    const caches = {
+      fresh: new TtlCache<TodayAir>(1000, 5, () => now),
+      lastGood: new TtlCache<TodayAir>(60_000, 5, () => now)
+    };
+    const good = await getTodayAir(5, 5, fakeFetch(openMeteoRoutes), caches);
+    now = 2000;
+    const down = fakeFetch({
+      'https://air': new Response('x', { status: 503 }),
+      'https://api': new Response('x', { status: 503 })
+    });
+    expect(await getTodayAir(5, 5, down, caches)).toEqual(good);
+    await expect(getTodayAir(6, 6, down, caches)).rejects.toThrow(UpstreamError);
   });
 });
 

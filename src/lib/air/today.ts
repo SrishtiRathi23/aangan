@@ -23,7 +23,16 @@ export interface TodayAir {
 }
 
 const FIFTEEN_MINUTES = 15 * 60 * 1000;
+const THREE_HOURS = 3 * 60 * 60 * 1000;
 const sharedCache = new TtlCache<TodayAir>(FIFTEEN_MINUTES, 200);
+/** Last good reading per cell, served (with its own fetch time) when Open-Meteo is unavailable. */
+const lastGoodCache = new TtlCache<TodayAir>(THREE_HOURS, 200);
+
+/** The 15-minute cache and the 3-hour last-good store (injectable for tests). */
+export interface AirCaches {
+  fresh: TtlCache<TodayAir>;
+  lastGood: TtlCache<TodayAir>;
+}
 
 /** Summarise raw air and weather data into the Today view (pure). */
 export function summariseToday(
@@ -55,15 +64,30 @@ export function summariseToday(
 /**
  * Outdoor air and weather for a point, fetched in parallel and cached for 15 minutes
  * per ~1 km grid cell. Concurrent requests for the same cell share one upstream call.
+ * If Open-Meteo fails, the last good reading for the cell (up to 3 hours old) is returned instead;
+ * the page shows its fetch time, so an older reading is visible as such.
  */
 export function getTodayAir(
   lat: number,
   lon: number,
   fetchFn: FetchFn,
-  cache: TtlCache<TodayAir> = sharedCache
+  caches: AirCaches = { fresh: sharedCache, lastGood: lastGoodCache }
 ): Promise<TodayAir> {
-  return cache.getOrLoad(locationKey(lat, lon), async () => {
-    const [air, weather] = await Promise.all([fetchAir(lat, lon, fetchFn), fetchWeather(lat, lon, fetchFn)]);
-    return summariseToday(air, weather, new Date());
+  const { fresh: cache, lastGood } = caches;
+  const key = locationKey(lat, lon);
+  return cache.getOrLoad(key, async () => {
+    try {
+      const [air, weather] = await Promise.all([
+        fetchAir(lat, lon, fetchFn),
+        fetchWeather(lat, lon, fetchFn)
+      ]);
+      const today = summariseToday(air, weather, new Date());
+      lastGood.set(key, today);
+      return today;
+    } catch (error) {
+      const previous = lastGood.get(key);
+      if (previous) return previous;
+      throw error;
+    }
   });
 }
