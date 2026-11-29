@@ -2,6 +2,8 @@
 
 **Aangan shows how smoggy each room of your home is today, and the cheapest ways to make it cleaner, for you and your street.**
 
+[![CI](https://github.com/SrishtiRathi23/aangan/actions/workflows/ci.yml/badge.svg)](https://github.com/SrishtiRathi23/aangan/actions/workflows/ci.yml)
+
 Live: **https://aangan-598370845591.asia-south1.run.app** · Vertical: **Urban Air Quality Assistant (PromptWars Challenge 6)** · Licence: MIT
 
 ![Aangan floor plan: each room shaded by estimated indoor PM2.5; ticking "net instead of the coil" drops Bedroom 1 from 886 to 65 µg/m³](docs/screens/floor-plan.webp)
