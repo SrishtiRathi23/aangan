@@ -25,7 +25,7 @@
       <span class="big num">{before}</span>
       <span class="unit">µg/m³</span>
     {/if}
-    <span class="band"><span class="swatch band-{band}" aria-hidden="true"></span>{t(`band.${band}`)}</span>
+    <span class="band">{t(`band.${band}`)}</span>
   </div>
   <p class="hint-line">
     {count > 0
@@ -38,7 +38,7 @@
   .summary {
     margin: var(--s-4) 0;
     padding: var(--s-3) 0 var(--s-4);
-    border-top: 3px solid var(--ink);
+    border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--line);
   }
 
@@ -65,7 +65,7 @@
   }
 
   .pct {
-    color: var(--ok);
+    color: var(--ink);
     font-weight: 700;
   }
 
@@ -74,12 +74,6 @@
     align-items: center;
     gap: var(--s-2);
     font-weight: 600;
-  }
-
-  .swatch {
-    width: 16px;
-    height: 16px;
-    border: 1px solid var(--ink);
   }
 
   .hint-line {

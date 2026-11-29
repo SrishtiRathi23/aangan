@@ -72,7 +72,7 @@
   .sheet {
     padding: var(--s-4) var(--s-5);
     border: 1px solid var(--line);
-    border-left: 4px solid var(--accent);
+
     background: var(--surface);
   }
 
@@ -91,7 +91,7 @@
   }
 
   .after {
-    color: var(--ok);
+    color: var(--ink);
     font-weight: 700;
   }
 
@@ -114,6 +114,7 @@
 
   .explain {
     padding: var(--s-3);
-    background: var(--accent-soft);
+    border-left: 2px solid var(--line-strong);
+    padding-left: var(--s-4);
   }
 </style>

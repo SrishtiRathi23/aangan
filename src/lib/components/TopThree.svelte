@@ -74,7 +74,7 @@
   .top li::before {
     content: counter(pick);
     font-weight: 700;
-    color: var(--accent);
+    color: var(--ink-2);
   }
 
   a {

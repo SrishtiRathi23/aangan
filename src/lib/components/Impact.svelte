@@ -3,7 +3,7 @@
 
   /**
    * The one impact style used everywhere: big tabular "before → after" numbers,
-   * the unit, and the drop in the "improved" green.
+   * the unit, and the drop.
    */
   let {
     before,
@@ -53,8 +53,8 @@
   }
 
   .drop {
-    color: var(--ok);
-    font-weight: 700;
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .lg {

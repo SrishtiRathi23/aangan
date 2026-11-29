@@ -104,10 +104,6 @@
 {/if}
 
 <style>
-  .headline {
-    font-size: var(--fs-xl);
-  }
-
   .figures {
     color: var(--ink-2);
   }

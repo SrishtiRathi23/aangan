@@ -17,10 +17,6 @@
 <aside class="preview" aria-labelledby="preview-title">
   <h2 id="preview-title">{t('preview.title')}</h2>
   <svg viewBox="0 0 220 132" role="img" aria-label={t('preview.alt')}>
-    <rect x="2" y="2" width="76" height="58" class="band-very_poor" />
-    <rect x="78" y="2" width="140" height="58" class="band-satisfactory" />
-    <rect x="2" y="72" width="108" height="58" class="band-severe" />
-    <rect x="110" y="72" width="108" height="58" class="band-poor" />
     <g class="walls">
       <rect x="2" y="2" width="76" height="58" />
       <rect x="78" y="2" width="140" height="58" />
@@ -33,12 +29,12 @@
       <line x1="48" x2="64" y1="72" y2="72" />
       <line x1="156" x2="172" y1="72" y2="72" />
     </g>
-    <text x="8" y="18" class="light">{t('room.kitchen')}</text>
-    <text x="8" y="38" class="light num">388</text>
+    <text x="8" y="18">{t('room.kitchen')}</text>
+    <text x="8" y="38" class="num">388</text>
     <text x="84" y="18">{t('room.living')}</text>
     <text x="84" y="38" class="num">59</text>
-    <text x="8" y="88" class="light">{t('room.bedroom')} 1</text>
-    <text x="8" y="108" class="light num">886</text>
+    <text x="8" y="88">{t('room.bedroom')} 1</text>
+    <text x="8" y="108" class="num">886</text>
     <text x="116" y="88">{t('room.bedroom')} 2</text>
     <text x="116" y="108" class="num">104</text>
   </svg>
@@ -52,7 +48,7 @@
 <style>
   .preview {
     padding: var(--s-4) var(--s-4) var(--s-2);
-    border-top: 3px solid var(--ink);
+    border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--line);
     background: var(--surface);
   }
@@ -72,28 +68,24 @@
 
   .walls rect {
     fill: none;
-    stroke: #18211f;
-    stroke-width: 2;
+    stroke: var(--ink);
+    stroke-width: 1;
   }
 
   .doors line {
-    stroke: #ffffff;
-    stroke-width: 4;
+    stroke: var(--surface);
+    stroke-width: 3;
   }
 
   text {
-    font-size: 11px;
-    font-weight: 600;
-    fill: #18211f;
+    font-size: 10px;
+    fill: var(--ink-2);
   }
 
   text.num {
-    font-size: 15px;
-    font-weight: 700;
-  }
-
-  text.light {
-    fill: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
   }
 
   ul {
@@ -112,7 +104,7 @@
   }
 
   li :global(.icon) {
-    color: var(--accent);
+    color: var(--ink-2);
     margin-top: 1px;
   }
 </style>

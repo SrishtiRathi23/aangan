@@ -138,7 +138,7 @@
 
   li[aria-selected='true'],
   li:hover {
-    background: var(--accent-soft);
+    background: var(--bg);
     outline: 2px solid var(--accent);
     outline-offset: -2px;
   }

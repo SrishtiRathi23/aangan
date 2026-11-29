@@ -17,7 +17,7 @@
     margin: var(--s-5) 0;
     padding: var(--s-4) var(--s-5);
     border: 3px solid var(--ink);
-    background: var(--warn-bg);
+    background: var(--surface);
   }
 
   h2 {

@@ -27,7 +27,7 @@
     align-items: flex-start;
     margin: var(--s-5) 0;
     padding: var(--s-5);
-    border-top: 3px solid var(--ink);
+    border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--line);
     background: var(--surface);
   }
@@ -37,8 +37,7 @@
     padding: var(--s-2);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    color: var(--accent);
-    background: var(--accent-soft);
+    color: var(--ink-2);
   }
 
   h2 {

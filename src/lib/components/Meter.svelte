@@ -1,7 +1,6 @@
 <script lang="ts">
   import { hourLabel, type Translate } from '#lib/i18n/index.ts';
   import type { Lang } from '#lib/schemas/home.ts';
-  import { bandFor } from '#lib/model/bands.ts';
   import type { CleanestHour, HourPm } from '#lib/model/hours.ts';
 
   let {
@@ -31,9 +30,7 @@
         y={BASE - height}
         width={slot - 2}
         {height}
-        class="band-{bandFor(h.pm25)}"
-        stroke={cleanest?.hour === h.hour ? '#18211f' : '#8a948f'}
-        stroke-width={cleanest?.hour === h.hour ? 2 : 0.5}
+        class={cleanest?.hour === h.hour ? 'bar clean' : 'bar'}
       />
       {#if h.hour % 6 === 0}
         <text x={i * slot + 2} y={BASE + 16} class="tick">{hourLabel(h.hour, lang)}</text>
@@ -49,6 +46,7 @@
 
 <style>
   figure {
+    max-width: 720px;
     margin: 0 0 var(--s-4);
   }
 
@@ -56,8 +54,15 @@
     display: block;
     width: 100%;
     height: auto;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .bar {
+    fill: var(--line-strong);
+  }
+
+  .bar.clean {
+    fill: var(--ink);
   }
 
   .tick {

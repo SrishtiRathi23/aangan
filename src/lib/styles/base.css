@@ -6,14 +6,6 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  /* Keep focused or scrolled-to elements clear of the fixed bottom tab bar on phones. */
-  scroll-padding-bottom: 88px;
-}
-
-@media (min-width: 960px) {
-  html {
-    scroll-padding-bottom: 0;
-  }
 }
 
 body {
@@ -39,11 +31,39 @@ h3 {
 }
 
 h1 {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-title);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--s-3);
+}
+
+h1 + .muted,
+.lede {
+  font-size: var(--fs-md);
+  color: var(--ink-2);
+  margin-bottom: var(--s-6);
+}
+
+/* Centred page column used by the header, navigation, main and footer. */
+.container {
+  width: 100%;
+  max-width: var(--content);
+  margin-inline: auto;
+  padding-inline: var(--s-5);
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: var(--fs-xl);
+  }
+
+  .container {
+    padding-inline: var(--s-4);
+  }
 }
 
 h2 {
   font-size: var(--fs-lg);
+  letter-spacing: -0.005em;
   margin-top: var(--s-6);
 }
 
@@ -51,9 +71,15 @@ h3 {
   font-size: var(--fs-md);
 }
 
+/* Page sections are separated by a thin rule. */
+main > h2:not(.visually-hidden) {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
 p {
   margin: 0 0 var(--s-4);
-  max-width: 68ch;
+  max-width: var(--measure);
 }
 
 a {
@@ -116,8 +142,9 @@ td,
 }
 
 .button.secondary {
-  background: var(--surface);
-  color: var(--accent);
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
 }
 
 .button:disabled,
@@ -151,7 +178,7 @@ textarea {
   min-height: var(--target);
   width: 100%;
   padding: var(--s-2) var(--s-3);
-  border: 2px solid var(--line-strong);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--ink);
@@ -189,8 +216,8 @@ fieldset {
 }
 
 .error-text {
-  color: var(--accent);
-  font-weight: 600;
+  color: var(--ink);
+  font-weight: 700;
 }
 
 table {
@@ -293,5 +320,5 @@ th {
 }
 
 .with-icon .icon {
-  color: var(--accent);
+  color: var(--ink-2);
 }

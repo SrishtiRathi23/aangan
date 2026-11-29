@@ -20,9 +20,7 @@
       <dd>
         <span class="big num">{air.pm25}</span>
         <span class="unit">µg/m³</span>
-        <span class="band">
-          <span class="swatch band-{air.band}" aria-hidden="true"></span>{t(`band.${air.band}`)}
-        </span>
+        <span class="band">{t(`band.${air.band}`)}</span>
       </dd>
     </div>
     <div class="stat">
@@ -49,7 +47,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     margin: 0;
-    border-top: 3px solid var(--ink);
+    border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--line);
   }
 
@@ -90,7 +88,6 @@
 
   .verdict .big {
     font-size: var(--fs-lg);
-    color: var(--accent);
   }
 
   .unit {
@@ -104,12 +101,6 @@
     gap: var(--s-2);
     width: 100%;
     font-weight: 600;
-  }
-
-  .swatch {
-    width: 16px;
-    height: 16px;
-    border: 1px solid var(--ink);
   }
 
   @media (max-width: 640px) {

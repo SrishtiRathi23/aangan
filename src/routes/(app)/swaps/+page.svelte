@@ -48,7 +48,7 @@
     <tbody>
       {#each swaps as swap (swap.id)}
         {@const checked = picked.includes(swap.id)}
-        <tr class:chosen={checked}>
+        <tr>
           <th scope="row">
             <label class="choice">
               <input
@@ -81,7 +81,7 @@
   .co2 {
     font-size: var(--fs-md);
     font-weight: 700;
-    color: var(--ok);
+    color: var(--ink);
     white-space: nowrap;
   }
 
@@ -90,10 +90,6 @@
     font-weight: 600;
     color: var(--ink-2);
     white-space: normal;
-  }
-
-  tr.chosen {
-    background: var(--accent-soft);
   }
 
   th[scope='row'] {

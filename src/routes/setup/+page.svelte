@@ -146,7 +146,7 @@
   }
 
   .error-box {
-    border-left-color: var(--accent);
+    border-left-color: var(--ink);
     margin-bottom: var(--s-4);
   }
 
