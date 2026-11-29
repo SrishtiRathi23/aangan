@@ -113,3 +113,43 @@ describe('Meter, StepNav and Stepper', () => {
     expect(input.value).toBe('2');
   });
 });
+
+describe('polish components', () => {
+  it('Glance shows PM2.5 with its band, × WHO, the cleanest hour and the window verdict', async () => {
+    const { default: Glance } = await import('./Glance.svelte');
+    render(Glance, { air: sampleAir(), lang: 'en', t });
+    const region = screen.getByRole('region', { name: 'Today at a glance' });
+    expect(region.textContent).toContain('212');
+    expect(region.textContent).toContain('Very Poor');
+    expect(region.textContent).toContain('14×');
+    expect(region.textContent).toMatch(/Air at 2\s?pm/i);
+  });
+
+  it('Impact shows before, after and the drop, with a spoken connector', async () => {
+    const { default: Impact } = await import('./Impact.svelte');
+    const { container } = render(Impact, { before: 886, after: 65, t });
+    expect(container.textContent?.replace(/\s+/g, ' ').trim()).toBe('886 → to 65 µg/m³ −821');
+  });
+
+  it('HomeSummary switches from the current figure to before → after with the % drop', async () => {
+    const { default: HomeSummary } = await import('./HomeSummary.svelte');
+    const first = render(HomeSummary, { before: 551, after: 551, pct: 0, count: 0, t });
+    expect(screen.getByText(/Pick a room and tick its fixes/)).toBeTruthy();
+    first.unmount();
+    render(HomeSummary, { before: 551, after: 321, pct: 42, count: 2, t });
+    expect(screen.getByText('42% cleaner with 2 ticked')).toBeTruthy();
+  });
+
+  it('EmptyState offers the next step as a link', async () => {
+    const { default: EmptyState } = await import('./EmptyState.svelte');
+    render(EmptyState, {
+      icon: 'home',
+      title: 'Nothing yet',
+      text: 'Set it up.',
+      href: '/setup',
+      action: 'Set up'
+    });
+    expect(screen.getByRole('heading', { name: 'Nothing yet' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Set up' }).getAttribute('href')).toBe('/setup');
+  });
+});

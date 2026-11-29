@@ -16,7 +16,7 @@ Where to find the evidence for each scoring area. Impact levels are as read from
 | **Code quality**                | High   | Pure, tested model in [`src/lib/model`](src/lib/model) and [`src/lib/fixes`](src/lib/fixes); Valibot schemas as the single source of types ([`src/lib/schemas`](src/lib/schemas)); strict TypeScript with `noUncheckedIndexedAccess`; ESLint enforces no `any`, ≤ 200 lines per file, ≤ 45 lines per function, complexity ≤ 10 ([`eslint.config.js`](eslint.config.js)); JSDoc on exported functions; [architecture decisions](docs/decisions.md) |
 | **Security**                    | Medium | No API key anywhere (Vertex AI via service account); nonce CSP + headers; CSRF and same-origin checks; rate limits with `429`; 4 KB body limit; prompt-injection guards; no `{@html}`; CI secret scan and `npm audit` (0 vulnerabilities). See [`docs/security.md`](docs/security.md), [`SECURITY.md`](SECURITY.md)                                                                                                                               |
 | **Efficiency**                  | Medium | Lighthouse mobile **100** performance on the live site; 59 KiB of JavaScript on Today; the indoor model runs in the browser with no network call per tick; parallel, cached (15 min, single-flight) air and weather fetches; one Gemini call for all rooms; 30-minute AI cache; streamed answers                                                                                                                                                  |
-| **Testing**                     | Low    | **129** unit, component and route tests (99.5% lines, 89% branches, thresholds enforced) + **36** Playwright runs (desktop and Pixel 5) incl. axe, no-JS and security tests; all in [CI](.github/workflows/ci.yml)                                                                                                                                                                                                                                |
+| **Testing**                     | Low    | **133** unit, component and route tests (99.5% lines, 89% branches, thresholds enforced) + **36** Playwright runs (desktop and Pixel 5) incl. axe, no-JS and security tests; all in [CI](.github/workflows/ci.yml)                                                                                                                                                                                                                                |
 | **Accessibility**               | Low    | WCAG 2.2 AA: axe 0 violations on 7 routes + room sheet + Hindi; Lighthouse accessibility 100; keyboard floor plan; full Hindi UI; text alternatives for every chart. See [`docs/accessibility.md`](docs/accessibility.md)                                                                                                                                                                                                                         |
 
 ## Chosen vertical and personas
@@ -115,7 +115,7 @@ Lighthouse 13.6, mobile, live site, 29 Nov 2026:
 ## Testing
 
 ```bash
-npm test                 # 129 unit, component and route tests
+npm test                 # 133 unit, component and route tests
 npm run test:coverage    # same, with coverage thresholds (lines 90, branches 85)
 npm run test:e2e         # 36 Playwright runs: desktop Chrome + Pixel 5
 ```
