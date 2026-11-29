@@ -68,7 +68,12 @@ export const en = {
   'place.hint': 'Type at least 2 letters, then pick from the list.',
   'place.useLocation': 'Use my location',
   'place.locating': 'Finding your location…',
-  'place.denied': 'Location was not shared. Type your town instead.',
+  'place.geoUnsupported': "This browser can't share your location. Type your town instead.",
+  'place.geoBlocked':
+    'Location is blocked for this site. Allow it from the icon at the left of the address bar, or type your town.',
+  'place.geoUnavailable':
+    "Your device couldn't find its location. On Windows, turn on Location in Settings › Privacy & security › Location, or type your town.",
+  'place.geoTimeout': 'Finding your location took too long. Try again, or type your town.',
   'place.none': 'No matching places in India.',
   'place.chosen': 'Chosen: {place}',
   'place.required': 'Choose a place from the list, or use your location.',

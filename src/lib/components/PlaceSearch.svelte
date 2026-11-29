@@ -2,6 +2,7 @@
   import type { PlaceHit } from '#lib/air/places.ts';
   import type { Translate } from '#lib/i18n/index.ts';
   import type { Place } from '#lib/schemas/home.ts';
+  import { GEO_OPTIONS, geoMessageKey, geoProblem } from '#lib/setup/geolocation.ts';
 
   let { value = $bindable(), error, t }: { value: Place | null; error: string; t: Translate } = $props();
 
@@ -59,8 +60,12 @@
   }
 
   function useLocation() {
+    if (!('geolocation' in navigator)) {
+      status = t(geoMessageKey('unsupported'));
+      return;
+    }
     status = t('place.locating');
-    navigator.geolocation?.getCurrentPosition(
+    navigator.geolocation.getCurrentPosition(
       (pos) => {
         const round = (n: number) => Math.round(n * 1000) / 1000;
         value = {
@@ -71,8 +76,8 @@
         query = value.name;
         status = t('place.chosen', { place: value.name });
       },
-      () => (status = t('place.denied')),
-      { maximumAge: 600_000, timeout: 10_000 }
+      (error) => (status = t(geoMessageKey(geoProblem(error.code)))),
+      GEO_OPTIONS
     );
   }
 </script>
