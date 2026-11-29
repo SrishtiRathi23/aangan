@@ -215,7 +215,7 @@ export const en = {
   'swaps.challenge': 'Your 7-day challenge',
   'swaps.day': 'Day {n}',
   'swaps.tick': '{swap}, day {day}',
-  'swaps.streak': 'Streak: {n} days in a row with all three.',
+  'swaps.streak': 'Days in a row with all three: {n}',
   'swaps.co2So': 'CO2 avoided so far: {kg} kg',
   'swaps.end': 'End challenge',
   'effort.easy': 'Easy',

@@ -211,7 +211,7 @@ export const hi: Messages = {
   'swaps.challenge': 'आपका 7 दिन का चैलेंज',
   'swaps.day': 'दिन {n}',
   'swaps.tick': '{swap}, दिन {day}',
-  'swaps.streak': 'लगातार {n} दिन तीनों बदलाव निभाए।',
+  'swaps.streak': 'लगातार दिन, तीनों बदलाव के साथ: {n}',
   'swaps.co2So': 'अब तक बचाया CO2: {kg} किग्रा',
   'swaps.end': 'चैलेंज ख़त्म करें',
   'effort.easy': 'आसान',

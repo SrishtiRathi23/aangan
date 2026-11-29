@@ -6,7 +6,8 @@ const BASE = `http://localhost:${PORT}`;
 /**
  * End-to-end tests run against the production build with AI switched off (AI_MODE=off),
  * so every Gemini feature exercises its template fallback and results are deterministic.
- * Outdoor air and place search use the live, keyless Open-Meteo APIs.
+ * Outdoor air and place search are answered by tests/e2e/stub-open-meteo.mjs, preloaded into the server,
+ * so runs never depend on the public Open-Meteo APIs (which rate-limit shared CI runners).
  */
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -20,7 +21,7 @@ export default defineConfig({
     { name: 'mobile', use: { ...devices['Pixel 5'] } }
   ],
   webServer: {
-    command: 'npm run build && node build',
+    command: 'npm run build && node --import ./tests/e2e/stub-open-meteo.mjs build',
     url: BASE,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

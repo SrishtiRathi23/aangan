@@ -69,7 +69,7 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Playwright (desktop + Pixel 5, AI off, live Open-Meteo)
+      - name: Playwright (desktop + Pixel 5, AI off, Open-Meteo stubbed)
         run: npm run test:e2e
         env:
           CI: 'true'
