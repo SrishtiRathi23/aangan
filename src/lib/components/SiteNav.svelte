@@ -3,41 +3,41 @@
   import type { MessageKey } from '#lib/i18n/index.ts';
   import { i18n } from '#lib/i18n/current.svelte.ts';
   import { store, todayHref } from '#lib/stores/home.svelte.ts';
+  import type { IconName } from '#lib/ui/icons.ts';
+  import Icon from './Icon.svelte';
 
-  type Item = { path: string; label: MessageKey; sub?: MessageKey };
+  type Item = { path: string; icon: IconName; label: MessageKey; sub?: MessageKey };
 
   const items: Item[] = [
-    { path: '/today', label: 'nav.today' },
-    { path: '/home', label: 'nav.home', sub: 'nav.homeSub' },
-    { path: '/swaps', label: 'nav.swaps', sub: 'nav.swapsSub' },
-    { path: '/mohalla', label: 'nav.mohalla', sub: 'nav.mohallaSub' },
-    { path: '/poocho', label: 'nav.poocho', sub: 'nav.poochoSub' }
+    { path: '/today', icon: 'today', label: 'nav.today' },
+    { path: '/home', icon: 'home', label: 'nav.home', sub: 'nav.homeSub' },
+    { path: '/swaps', icon: 'swap', label: 'nav.swaps', sub: 'nav.swapsSub' },
+    { path: '/mohalla', icon: 'people', label: 'nav.mohalla', sub: 'nav.mohallaSub' },
+    { path: '/poocho', icon: 'ask', label: 'nav.poocho', sub: 'nav.poochoSub' }
+  ];
+  const secondary: Item[] = [
+    { path: '/setup', icon: 'edit', label: 'nav.setup' },
+    { path: '/how-we-estimate', icon: 'info', label: 'nav.how' }
   ];
 
   const hrefFor = (path: string) => (path === '/today' ? todayHref(store.home) : path);
   const isCurrent = (path: string) => page.url.pathname === path;
 </script>
 
+{#snippet link(item: Item)}
+  <a href={hrefFor(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+    <Icon name={item.icon} size={22} />
+    <span class="label">{i18n.t(item.label)}</span>
+    {#if item.sub}<span class="sub">{i18n.t(item.sub)}</span>{/if}
+  </a>
+{/snippet}
+
 <nav aria-label={i18n.t('nav.label')} class="no-print">
   <ul>
-    {#each items as item (item.path)}
-      <li>
-        <a href={hrefFor(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
-          <span class="label">{i18n.t(item.label)}</span>
-          {#if item.sub}<span class="sub">{i18n.t(item.sub)}</span>{/if}
-        </a>
-      </li>
-    {/each}
+    {#each items as item (item.path)}<li>{@render link(item)}</li>{/each}
   </ul>
   <ul class="secondary">
-    <li>
-      <a href="/setup" aria-current={isCurrent('/setup') ? 'page' : undefined}>{i18n.t('nav.setup')}</a>
-    </li>
-    <li>
-      <a href="/how-we-estimate" aria-current={isCurrent('/how-we-estimate') ? 'page' : undefined}>
-        {i18n.t('nav.how')}
-      </a>
-    </li>
+    {#each secondary as item (item.path)}<li>{@render link(item)}</li>{/each}
   </ul>
 </nav>
 
@@ -65,21 +65,35 @@
   a {
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    min-height: 56px;
+    gap: 2px;
+    min-height: 60px;
     padding: var(--s-2) 2px;
     overflow-wrap: anywhere;
-    color: var(--ink);
+    color: var(--ink-2);
     text-align: center;
     text-decoration: none;
-    font-size: var(--fs-sm);
+    font-size: 0.8125rem;
     font-weight: 600;
   }
 
-  a[aria-current='page'] {
+  a :global(.icon) {
+    color: var(--ink-2);
+  }
+
+  a[aria-current='page'],
+  a[aria-current='page'] :global(.icon) {
     color: var(--accent);
+  }
+
+  a[aria-current='page'] {
     box-shadow: inset 0 3px 0 var(--accent);
     background: var(--accent-soft);
+  }
+
+  .label {
+    color: inherit;
   }
 
   .sub,
@@ -108,10 +122,20 @@
     }
 
     a {
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      column-gap: var(--s-3);
+      align-items: start;
+      justify-items: start;
       text-align: left;
       padding: var(--s-3) var(--s-4);
       font-size: var(--fs-body);
+      color: var(--ink);
+    }
+
+    a :global(.icon) {
+      grid-row: span 2;
+      margin-top: 1px;
     }
 
     a[aria-current='page'] {
@@ -120,6 +144,7 @@
 
     .sub {
       display: block;
+      grid-column: 2;
       font-size: var(--fs-sm);
       font-weight: 400;
       color: var(--ink-2);

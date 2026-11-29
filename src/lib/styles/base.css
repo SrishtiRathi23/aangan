@@ -284,3 +284,14 @@ th {
   background-color: var(--band-severe);
   color: var(--band-text-light);
 }
+
+/* Section headings with a small line icon (decorative). */
+.with-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.with-icon .icon {
+  color: var(--accent);
+}
