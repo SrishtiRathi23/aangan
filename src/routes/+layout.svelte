@@ -56,7 +56,7 @@
 
   .shell {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'header' 'main' 'footer';
     min-height: 100vh;
     padding-bottom: 72px;
@@ -90,6 +90,7 @@
 
   main {
     grid-area: main;
+    min-width: 0;
     width: 100%;
     max-width: var(--content);
     padding: var(--s-5) var(--s-4) var(--s-6);
