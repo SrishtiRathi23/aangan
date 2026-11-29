@@ -1,7 +1,10 @@
-import { translator } from '#lib/i18n/index.ts';
+import { hourLabel, translator } from '#lib/i18n/index.ts';
 import { ExplanationSchema, type AiSource, type Explanation } from '#lib/schemas/ai.ts';
 import type { Lang } from '#lib/schemas/home.ts';
 import type { HomeImpact } from '#lib/model/impact.ts';
+import { parseFixId, type FixKind } from '#lib/fixes/catalogue.ts';
+import { rankFixes } from '#lib/fixes/rank.ts';
+import { roomName } from '#lib/plan/names.ts';
 import { householdSummary, impactWith, type HomeModel } from './homeContext';
 import { generateValidJson, type JsonCallDeps } from './json';
 import { buildExplainTurn, EXPLAIN_JSON_SCHEMA, EXPLAIN_SYSTEM } from './prompts';
@@ -30,6 +33,30 @@ export function templateExplanation(impact: HomeImpact, fixCount: number, lang: 
 }
 
 /**
+ * Per-room facts for Gemini: the room's name, numbers, the fixes actually ticked there (as plain labels)
+ * and the single best fix still open, so the explanation can only talk about real, model-backed actions.
+ */
+export function roomFacts(model: HomeModel, impact: HomeImpact, fixIds: readonly string[], lang: Lang) {
+  const t = translator(lang);
+  const hour = model.ctx.cleanest ? hourLabel(model.ctx.cleanest.hour, lang) : '';
+  const label = (kind: FixKind) => t(`fix.${kind}` as const, { hour });
+  const ticked = fixIds.map(parseFixId).filter((f) => f !== null);
+  const ranked = rankFixes(model.baseline, model.ctx, model.home.people);
+  return impact.rooms.map((r) => {
+    const here = ticked.filter((f) => f.roomId === r.id);
+    const next = ranked.find((f) => f.roomId === r.id && !here.some((h) => h.kind === f.kind));
+    return {
+      roomId: r.id,
+      name: roomName(r, model.home.rooms, t),
+      before: r.before,
+      after: r.after,
+      fixesTicked: here.map((f) => label(f.kind)),
+      bestNextFix: next ? { fix: label(next.kind), after: next.after } : null
+    };
+  });
+}
+
+/**
  * Explain the home's before/after numbers for this household. The numbers come from the tested
  * model; Gemini only words them. Room ids it returns that do not exist are dropped.
  */
@@ -45,8 +72,7 @@ export async function explainHome(
     outdoor: { pm25: model.air.pm25, band: model.air.band, stuck: model.air.stuck },
     household: householdSummary(model.home),
     home: impact.home,
-    rooms: impact.rooms.map((r) => ({ roomId: r.id, type: r.type, before: r.before, after: r.after })),
-    fixes: fixIds.map((id) => id.split(':')[0])
+    rooms: roomFacts(model, impact, fixIds, lang)
   };
   const ai = await generateValidJson(
     ExplanationSchema,

@@ -61,10 +61,13 @@ export function fallbackAnswer(model: HomeModel | null, lang: Lang): string {
   return [t('poocho.fallbackIntro'), ...lines].join('\n');
 }
 
-/** Turn an async text source into a byte stream capped at ANSWER_MAX_CHARS, with a fallback if it yields nothing. */
+/**
+ * Turn an async text source into a byte stream capped at ANSWER_MAX_CHARS. If the source yields nothing
+ * (empty answer, error or timeout mid-stream), the fallback is awaited and sent instead.
+ */
 export function cappedStream(
   source: AsyncIterable<string>,
-  fallback: () => string
+  fallback: () => string | Promise<string>
 ): ReadableStream<Uint8Array> {
   const encoder = new TextEncoder();
   return new ReadableStream({
@@ -80,7 +83,7 @@ export function cappedStream(
       } catch {
         // Timeout or upstream error mid-stream: keep what was sent, fall back only if nothing was.
       }
-      if (sent === 0) controller.enqueue(encoder.encode(fallback()));
+      if (sent === 0) controller.enqueue(encoder.encode((await fallback()).slice(0, ANSWER_MAX_CHARS)));
       controller.close();
     }
   });
@@ -101,6 +104,20 @@ function toolTurn(calls: Array<{ name: string; args: Record<string, unknown> }>,
     }
   }));
   return { role: 'user', parts };
+}
+
+/**
+ * When the streamed final answer comes back empty, ask once more without streaming; only if that also
+ * fails does the user get the model-only fallback.
+ */
+async function rescue(port: GenAiPort, req: GenerateRequest, fallback: () => string): Promise<string> {
+  console.warn(JSON.stringify({ msg: 'poocho_empty_stream' }));
+  try {
+    const retry = await withTimeout((signal) => port.generate(req, signal));
+    return retry.text.trim() || fallback();
+  } catch {
+    return fallback();
+  }
 }
 
 /**
@@ -129,10 +146,11 @@ export async function answerPoocho(
       return { stream: cappedStream(once(first.text), fallback), source: first.text ? 'gemini' : 'template' };
     }
     contents.push(first.content, toolTurn(first.functionCalls, args));
+    const finalTurn: GenerateRequest = { ...base, contents, toolMode: 'none' };
     const controller = new AbortController();
     setTimeout(() => controller.abort(), AI_TIMEOUT_MS).unref?.();
-    const final = port.stream({ ...base, contents, toolMode: 'none' }, controller.signal);
-    return { stream: cappedStream(final, fallback), source: 'gemini' };
+    const final = port.stream(finalTurn, controller.signal);
+    return { stream: cappedStream(final, () => rescue(port, finalTurn, fallback)), source: 'gemini' };
   } catch (error) {
     console.warn(
       JSON.stringify({ msg: 'poocho_fallback', reason: error instanceof Error ? error.message : 'unknown' })

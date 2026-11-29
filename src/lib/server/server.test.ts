@@ -11,8 +11,8 @@ describe('readAiConfig', () => {
       enabled: true,
       project: 'my-project-1',
       location: 'global',
-      model: 'gemini-3.5-flash-lite',
-      fallbackModel: 'gemini-3.5-flash'
+      model: 'gemini-3.5-flash',
+      fallbackModel: 'gemini-3.5-flash-lite'
     });
     expect(readAiConfig({}).enabled).toBe(false);
     expect(readAiConfig({ GOOGLE_CLOUD_PROJECT: 'my-project-1', AI_MODE: 'off' }).enabled).toBe(false);

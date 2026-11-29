@@ -4,8 +4,11 @@ const AiEnvSchema = v.object({
   AI_MODE: v.optional(v.picklist(['on', 'off']), 'on'),
   GOOGLE_CLOUD_PROJECT: v.optional(v.pipe(v.string(), v.regex(/^[a-z][a-z0-9-]{4,61}[a-z0-9]$/))),
   GOOGLE_CLOUD_LOCATION: v.optional(v.pipe(v.string(), v.regex(/^[a-z0-9-]{2,30}$/)), 'global'),
-  GEMINI_MODEL: v.optional(v.pipe(v.string(), v.regex(/^[a-z0-9.-]{3,60}$/)), 'gemini-3.5-flash-lite'),
-  GEMINI_FALLBACK_MODEL: v.optional(v.pipe(v.string(), v.regex(/^[a-z0-9.-]{3,60}$/)), 'gemini-3.5-flash')
+  GEMINI_MODEL: v.optional(v.pipe(v.string(), v.regex(/^[a-z0-9.-]{3,60}$/)), 'gemini-3.5-flash'),
+  GEMINI_FALLBACK_MODEL: v.optional(
+    v.pipe(v.string(), v.regex(/^[a-z0-9.-]{3,60}$/)),
+    'gemini-3.5-flash-lite'
+  )
 });
 
 export interface AiConfig {
@@ -36,7 +39,7 @@ export function readAiConfig(env: Record<string, string | undefined>): AiConfig 
       enabled: false,
       project: '',
       location: 'global',
-      model: 'gemini-3.5-flash-lite',
+      model: 'gemini-3.5-flash',
       fallbackModel: ''
     };
   }

@@ -22,8 +22,8 @@ Short records of the choices that shape the code. Each says what was decided, wh
 
 ## 4. Vertex AI with the service account, no API key
 
-**Decision.** `@google/genai` with `vertexai: true`, authenticated by Application Default Credentials (the Cloud Run service account, `roles/aiplatform.user`). Model `gemini-3.5-flash-lite` with `gemini-3.5-flash` as a one-shot fallback when the first model errors (quota, overload), on Vertex AI's `global` endpoint, thinking level minimal.
-**Why.** No secret exists to leak: nothing in the repo, the image or the environment is a key. On 29 Nov 2026 the regional `asia-south1` endpoint was overloaded (46 s answers, then 429 "resource exhausted") while `global` answered a Mohalla-sized JSON request in about 2 s with Flash-Lite and 3–6 s with Flash, so the app routes Gemini through `global` and keeps a second model ready.
+**Decision.** `@google/genai` with `vertexai: true`, authenticated by Application Default Credentials (the Cloud Run service account, `roles/aiplatform.user`). Model `gemini-3.5-flash` with `gemini-3.5-flash-lite` as a one-shot fallback when the first model errors (quota, overload), on Vertex AI's `global` endpoint, thinking level minimal.
+**Why.** No secret exists to leak: nothing in the repo, the image or the environment is a key. On 29 Nov 2026 the regional `asia-south1` endpoint was overloaded (46 s answers, then 429 "resource exhausted") while `global` answered a Mohalla-sized JSON request in about 2 s with Flash-Lite and 3–6 s with Flash, so the app routes Gemini through `global` and keeps a second model ready. Flash was chosen over Flash-Lite as the main model because in repeated live tests Lite sometimes returned an empty or wrong final answer after a tool call, while Flash answered every time.
 **Cost.** Local development needs `gcloud auth application-default login`; without a project configured, AI switches off and templates are used.
 
 ## 5. Valibot for every boundary
@@ -52,4 +52,5 @@ Short records of the choices that shape the code. Each says what was decided, wh
 
 | Version      | Change                                                                                                                                           |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 2026-11-29.2 | Explain gets each room's ticked fixes and best next fix, and may not suggest anything else.                                                      |
 | 2026-11-29.1 | First release: explain, Mohalla and Poocho system instructions; Poocho told to use room names and that the sensitivity flag is not an emergency. |

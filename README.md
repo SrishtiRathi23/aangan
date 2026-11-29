@@ -60,7 +60,7 @@ Home: floor plan + model in the browser     · lang cookie · security headers (
 Today (SSR, works without JS) ────────────► /api/air ────┼─► src/lib/air: Open-Meteo air + weather
                                             /api/places ─┘   (parallel, 15 min cache, single-flight)
 "Explain my home" (form action) ──────────► ?/explain ──┐
-Mohalla (form action, works without JS) ──► ?/draft ────┼─► src/lib/server/ai ──► Gemini 3.5 Flash-Lite
+Mohalla (form action, works without JS) ──► ?/draft ────┼─► src/lib/server/ai ──► Gemini 3.5 Flash
 Poocho (streamed) ────────────────────────► /api/poocho ┘   Valibot-checked JSON    (Vertex AI, ADC)
                                                          tools → src/lib/model + src/lib/fixes
 ```
@@ -162,12 +162,12 @@ Deploy (Cloud Run, source build):
 ```bash
 gcloud run deploy aangan --source . --region asia-south1 --allow-unauthenticated \
   --service-account <runtime-sa-with-aiplatform.user> \
-  --set-env-vars AI_MODE=on,GOOGLE_CLOUD_PROJECT=<project>,GOOGLE_CLOUD_LOCATION=global,GEMINI_MODEL=gemini-3.5-flash-lite,GEMINI_FALLBACK_MODEL=gemini-3.5-flash
+  --set-env-vars AI_MODE=on,GOOGLE_CLOUD_PROJECT=<project>,GOOGLE_CLOUD_LOCATION=global,GEMINI_MODEL=gemini-3.5-flash,GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite
 ```
 
 ## Google services and Gen AI used
 
-- **Gemini 3.5 Flash-Lite on Vertex AI** (global endpoint; Gemini 3.5 Flash as an automatic fallback model; `@google/genai`, `vertexai: true`, Application Default Credentials):
+- **Gemini 3.5 Flash on Vertex AI** (global endpoint; Gemini 3.5 Flash-Lite as an automatic fallback model; `@google/genai`, `vertexai: true`, Application Default Credentials):
   1. **Poocho:** function calling over the room model (`simulate_fixes`, `room_status`, `today_air`), then a streamed answer in English or Hindi.
   2. **Explain my home:** structured JSON (`responseJsonSchema`) explaining each room's before/after numbers for this household.
   3. **Mohalla:** structured JSON with a WhatsApp message, notice and 5-item checklist in English or Hindi.

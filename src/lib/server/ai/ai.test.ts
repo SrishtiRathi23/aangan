@@ -146,6 +146,12 @@ describe('explainHome', () => {
     expect(result.explanation.rooms.map((r) => r.roomId)).toEqual(['bedroom-1']);
     const sent = JSON.parse(String(port.calls[0]?.contents[0]?.parts?.[0]?.text));
     expect(sent.household).toEqual(householdSummary(sampleHome()));
+    const bedroom = sent.rooms.find((r: { roomId: string }) => r.roomId === 'bedroom-1');
+    expect(bedroom.name).toBe('Bedroom');
+    expect(bedroom.fixesTicked).toEqual(['Use a net or plug-in repellent instead of the coil']);
+    const kitchen = sent.rooms.find((r: { roomId: string }) => r.roomId === 'kitchen-1');
+    expect(kitchen.fixesTicked).toEqual([]);
+    expect(kitchen.bestNextFix.fix).toBe('Run the exhaust fan while cooking');
     expect(sent.rooms.find((r: { roomId: string }) => r.roomId === 'bedroom-1').after).toBeLessThan(
       sent.rooms.find((r: { roomId: string }) => r.roomId === 'bedroom-1').before
     );
@@ -205,6 +211,22 @@ describe('answerPoocho', () => {
     expect(port.calls[1]?.toolMode).toBe('none');
     const toolTurn = port.calls[1]?.contents.at(-1)?.parts?.[0]?.functionResponse;
     expect(toolTurn?.name).toBe('simulate_fixes');
+  });
+
+  it('asks again without streaming when the streamed answer comes back empty', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const port = fakePort(
+      [
+        {
+          functionCalls: [{ name: 'today_air', args: {} }],
+          content: { role: 'model', parts: [{ text: '' }] }
+        },
+        { text: 'Air the bedroom at 2 pm for 15 minutes.' }
+      ],
+      []
+    );
+    const { stream } = await answerPoocho(args(), port);
+    expect(await readStream(stream)).toBe('Air the bedroom at 2 pm for 15 minutes.');
   });
 
   it('answers directly when no tool is needed', async () => {

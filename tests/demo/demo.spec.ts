@@ -1,116 +1,111 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
+import { caption, card, clearCaption, glide, top } from './overlay';
 
-/** Show a caption bar at the bottom of the page (the voiceover text from the PRD storyboard). */
-async function caption(page: Page, text: string, holdMs = 4000) {
-  await page.evaluate((line) => {
-    let bar = document.getElementById('demo-caption');
-    if (!bar) {
-      bar = document.createElement('div');
-      bar.id = 'demo-caption';
-      Object.assign(bar.style, {
-        position: 'fixed',
-        left: '50%',
-        bottom: '84px',
-        transform: 'translateX(-50%)',
-        maxWidth: '900px',
-        padding: '12px 20px',
-        background: 'rgba(24, 33, 31, 0.92)',
-        color: '#fff',
-        font: '600 20px/1.4 system-ui, sans-serif',
-        borderRadius: '4px',
-        zIndex: '100',
-        textAlign: 'center'
-      });
-      document.body.appendChild(bar);
-    }
-    bar.textContent = line;
-  }, text);
-  await page.waitForTimeout(holdMs);
-}
-
-async function scrollTo(page: Page, selector: string) {
-  await page.locator(selector).first().scrollIntoViewIfNeeded();
-  await page.waitForTimeout(600);
-}
+const LIVE = 'aangan-598370845591.asia-south1.run.app';
 
 test('Aangan demo: home-first air coach', async ({ page }) => {
-  // 0:00 Today outdoors
+  // 0:00 Title
   await page.goto('/today?lat=28.665&lon=77.439&place=Ghaziabad%2C%20Uttar%20Pradesh');
-  await caption(
+  await card(
     page,
-    'Outside, the air is many times the WHO limit. But how bad is it inside my home?',
-    6000
+    {
+      title: 'Aangan',
+      sub: 'Clean air starts at home',
+      foot: 'PromptWars Challenge 6 · Urban Air Quality Assistant'
+    },
+    3500
   );
 
-  // 0:12 Setup
+  // 0:04 The problem: outdoor air today
+  await caption(
+    page,
+    'Winter smog in Ghaziabad today: live PM2.5, the WHO multiple and the one hour worth airing the house.',
+    5000
+  );
+  await glide(page, 'text=Why it is bad today');
+  await caption(
+    page,
+    'Aangan explains why the smog is stuck: cold, still air keeps the smoke near the ground.',
+    4000
+  );
+  await glide(page, 'figure');
+  await caption(
+    page,
+    'Most of what a family breathes in winter is indoor air. So Aangan starts from the home.',
+    4000
+  );
+
+  // 0:22 Setup
   await page.goto('/setup');
-  await caption(page, 'I describe my home once: where, who lives here, how we cook and what we burn.', 3000);
+  await caption(page, 'One-minute setup: where we live, who lives here, our rooms and habits.', 2500);
   await page
     .getByRole('combobox', { name: 'Your town or locality' })
-    .pressSequentially('Ghaziabad', { delay: 80 });
+    .pressSequentially('Ghaziabad', { delay: 90 });
   await page
     .getByRole('option', { name: /Ghaziabad/ })
     .first()
     .click();
+  await page.waitForTimeout(700);
   await page.getByRole('button', { name: 'Next' }).click();
   await page.getByRole('button', { name: 'More: Elders (over 60)' }).click();
   await page.getByLabel(/gets breathless on smoggy days/).check();
+  await caption(page, 'My mother-in-law gets breathless on smoggy days, so her rooms come first.', 3000);
   await page.getByRole('button', { name: 'Next' }).click();
-  await caption(
-    page,
-    'Rooms, an exhaust fan, daily agarbatti, a mosquito coil at night, a broom. About a minute.',
-    4000
-  );
-  await scrollTo(page, 'text=Habits at home');
-  await page.waitForTimeout(1500);
+  await caption(page, 'A 2BHK: gas stove, daily agarbatti, a mosquito coil at night, broom sweeping.', 2500);
+  await glide(page, 'text=Habits at home', 1800);
   await page.getByRole('button', { name: 'Save and see today' }).click();
 
-  // 0:35 Today: why stuck, windows, top three
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Ghaziabad');
-  await caption(page, 'Live PM2.5 and weather for my exact location, compared with the WHO guideline.', 4000);
-  await scrollTo(page, 'text=Why it is bad today');
+  // 0:42 Today with the home
+  await expect(page.getByRole('region', { name: 'Today at a glance' })).toBeVisible();
+  await clearCaption(page);
+  await page.waitForTimeout(1500);
+  await glide(page, 'text=Three things that matter most today');
   await caption(
     page,
-    'It explains why the smog is stuck today, and the one short window worth opening.',
+    'The three changes that matter most for this family today, each with its measured effect.',
     4500
   );
-  await scrollTo(page, 'text=Three things that matter most today');
-  await caption(page, 'The three changes that matter most for my family today.', 4000);
 
-  // 0:50 Home floor plan
-  await page.getByRole('link', { name: /My home/ }).click();
+  // 0:52 Home floor plan
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'My home', exact: true })
+    .click();
   await page.locator('button[data-room="kitchen-1"]').waitFor();
-  await caption(page, 'Here is my home, room by room: estimated PM2.5 while each room is in use.', 5000);
+  await caption(
+    page,
+    'My home, room by room: estimated PM2.5 while each room is in use, from a tested indoor-air model.',
+    5000
+  );
   await page.locator('button[data-room="kitchen-1"]').click();
-  await caption(page, 'Kitchen: running the exhaust while cooking.', 2000);
+  await page.waitForTimeout(800);
   await page
     .locator('#room-sheet')
     .getByRole('checkbox', { name: /exhaust fan/ })
     .check();
-  await page.waitForTimeout(2500);
+  await caption(page, 'Kitchen: run the exhaust while cooking. The number drops instantly.', 3000);
   await page.locator('button[data-room="bedroom-1"]').click();
-  await caption(
-    page,
-    'Bedroom: a net instead of the coil makes it far safer for my mother-in-law tonight.',
-    2500
-  );
+  await page.waitForTimeout(800);
   await page
     .locator('#room-sheet')
     .getByRole('checkbox', { name: /net or plug-in repellent/ })
     .check();
-  await page.waitForTimeout(2500);
-  await scrollTo(page, 'text=Whole home');
-  await caption(page, 'A tested model does the maths. Gemini explains it for my household.', 2500);
+  await caption(page, 'Bedroom: a net instead of the coil makes it far safer for her tonight.', 3000);
+  await top(page);
+  await caption(page, 'The whole home, before and after the fixes I ticked.', 3000);
   await page.getByRole('button', { name: 'Explain my home' }).click();
-  await page.getByText(/Written by Gemini|Written from templates/).waitFor({ timeout: 20_000 });
-  await scrollTo(page, 'text=Written by Gemini');
-  await page.waitForTimeout(4000);
+  await page.getByText(/Written by Gemini|Written from templates/).waitFor({ timeout: 30_000 });
+  await glide(page, 'text=Written by Gemini');
+  await caption(page, 'Gemini explains the numbers for this household. It never makes up a number.', 5000);
 
-  // 1:20 Swaps challenge
-  await page.getByRole('link', { name: /Swaps/ }).click();
-  await caption(page, 'Then three sustainable swaps for a week, with the CO2 I avoid.', 3000);
+  // 1:22 Swaps challenge
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Swaps', exact: true })
+    .click();
+  await caption(page, 'Sustainable swaps that fit this family, with the CO2 each one saves in a week.', 3500);
   const picks = page.getByRole('checkbox', { name: /^Pick / });
-  for (const i of [0, 2, 4]) await picks.nth(i).check();
+  for (const i of [0, 3, 4]) await picks.nth(i).check();
   await page.getByRole('button', { name: 'Start 7-day challenge' }).click();
   await page
     .getByRole('checkbox', { name: /, day 1$/ })
@@ -120,43 +115,59 @@ test('Aangan demo: home-first air coach', async ({ page }) => {
     .getByRole('checkbox', { name: /, day 1$/ })
     .nth(1)
     .check();
-  await caption(page, 'Each ticked day adds to the CO2 avoided so far.', 3500);
+  await caption(page, 'A 7-day challenge: tick each day, and watch the CO2 avoided add up.', 3500);
 
   // 1:35 Mohalla
-  await page.getByRole('link', { name: /Mohalla/ }).click();
-  await caption(
-    page,
-    'For the neighbourhood, it drafts a polite message for our society group, in Hindi too.',
-    3000
-  );
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Mohalla', exact: true })
+    .click();
+  await caption(page, 'For the neighbourhood: a polite message about leaf burning, in Hindi.', 2500);
   await page.getByRole('radio', { name: 'Hindi' }).check();
   await page.getByRole('button', { name: 'Draft message' }).click();
-  await page.getByRole('textbox', { name: 'WhatsApp message' }).waitFor({ timeout: 20_000 });
-  await scrollTo(page, '#wa-text');
-  await page.waitForTimeout(3000);
-  await scrollTo(page, '.board');
-  await caption(page, 'A printable notice and a five-point checklist for the society.', 4000);
-
-  // 1:50 Poocho
-  await page.getByRole('link', { name: /Poocho/ }).click();
-  await caption(page, 'And I can ask Poocho. It runs my home model before it answers.', 2500);
-  await page.getByRole('button', { name: 'What if we stop the mosquito coil tonight?' }).click();
-  await page.waitForTimeout(9000);
-
-  // 2:02 Keyboard and estimates
-  await page.getByRole('link', { name: /My home/ }).click();
-  await page.locator('button[data-room="living-1"]').waitFor();
+  await page.getByRole('textbox', { name: 'WhatsApp message' }).waitFor({ timeout: 30_000 });
+  await glide(page, '#wa-text', 1500);
   await caption(
     page,
-    'It works by keyboard and screen reader, in English and Hindi, and shows how every number is estimated.',
-    1500
+    'Gemini drafts the WhatsApp message, a printable notice and a checklist for the society.',
+    3500
   );
-  await page.locator('button[data-room="living-1"]').focus();
-  for (let i = 0; i < 3; i += 1) {
-    await page.keyboard.press('Tab');
-    await page.waitForTimeout(700);
-  }
-  await page.goto('/how-we-estimate?lang=hi');
-  await caption(page, 'Aangan: clean air starts at home. साफ़ हवा की शुरुआत घर से।', 5000);
+  await glide(page, '.board', 2500);
+
+  // 1:52 Poocho
+  await page
+    .getByRole('navigation', { name: 'Main' })
+    .getByRole('link', { name: 'Poocho', exact: true })
+    .click();
+  await caption(
+    page,
+    'Poocho answers questions by running the home model through Gemini function calling.',
+    2500
+  );
+  await page.getByRole('button', { name: 'What if we stop the mosquito coil tonight?' }).click();
+  await page.locator('.answer p').first().waitFor({ timeout: 30_000 });
+  await page.waitForTimeout(3500);
+  await glide(page, '.answer', 3000);
+
+  // 2:05 Hindi and the method
+  await page.goto('/today?lat=28.665&lon=77.439&place=Ghaziabad%2C%20Uttar%20Pradesh&lang=hi');
+  await caption(page, 'पूरा ऐप हिंदी में भी: बुज़ुर्गों और परिवार के हर सदस्य के लिए।', 3500);
   await page.goto('/how-we-estimate?lang=en');
+  await caption(
+    page,
+    'Every number is explained: the formula, the constants and the limits. Keyboard and screen-reader friendly.',
+    4000
+  );
+
+  // 2:14 End card
+  await clearCaption(page);
+  await card(
+    page,
+    {
+      title: 'Aangan',
+      sub: 'Gemini on Vertex AI · Cloud Run · SvelteKit',
+      foot: LIVE
+    },
+    3500
+  );
 });
