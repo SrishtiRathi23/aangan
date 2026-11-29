@@ -22,11 +22,11 @@ export interface PoochoArgs {
 }
 
 /** Context Gemini sees: the home as data (ids, types, model numbers), never free text from the user. */
-export function poochoContext(model: HomeModel | null, fixIds: readonly string[]) {
+export function poochoContext(model: HomeModel | null, fixIds: readonly string[], lang: Lang = 'en') {
   if (!model) return { home: 'not set up' };
   const impact = impactWith(model, fixIds);
   const fixes = availableFixes(model.baseline, model.ctx);
-  const english = translator('en');
+  const t = translator(lang);
   return {
     place: model.home.place.name,
     outdoor: { pm25: model.air.pm25, band: model.air.band, stuck: model.air.stuck },
@@ -35,7 +35,7 @@ export function poochoContext(model: HomeModel | null, fixIds: readonly string[]
     tickedFixes: fixIds,
     rooms: impact.rooms.map((r) => ({
       roomId: r.id,
-      name: roomName(r, model.home.rooms, english),
+      name: roomName(r, model.home.rooms, t),
       type: r.type,
       pm25Now: r.after,
       fixIds: fixes.filter((f) => f.roomId === r.id).map((f) => f.id)
@@ -114,7 +114,7 @@ export async function answerPoocho(
 ): Promise<{ stream: ReadableStream<Uint8Array>; source: AiSource }> {
   const fallback = () => fallbackAnswer(args.model, args.lang);
   if (!port) return { stream: cappedStream(once(fallback()), fallback), source: 'template' };
-  const turn = buildPoochoTurn(args.question, poochoContext(args.model, args.fixIds), args.lang);
+  const turn = buildPoochoTurn(args.question, poochoContext(args.model, args.fixIds, args.lang), args.lang);
   const contents: Content[] = [{ role: 'user', parts: [{ text: turn }] }];
   const base: GenerateRequest = {
     system: POOCHO_SYSTEM,
