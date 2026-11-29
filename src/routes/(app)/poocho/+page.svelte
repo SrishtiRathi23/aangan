@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmptyState from '#lib/components/EmptyState.svelte';
   import { i18n } from '#lib/i18n/current.svelte.ts';
   import { askPoocho } from '#lib/poocho/client.ts';
   import { store } from '#lib/stores/home.svelte.ts';
@@ -89,6 +90,9 @@
   {/each}
 </ul>
 
+{#if !streaming && !busy && history.length === 0}
+  <EmptyState icon="ask" title={t('empty.poocho.title')} text={t('empty.poocho.text')} />
+{/if}
 <section class="answer" aria-busy={busy}>
   {#if streaming}
     <div class="paras" aria-hidden={busy ? 'true' : undefined}>
