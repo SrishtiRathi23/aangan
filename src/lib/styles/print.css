@@ -1,0 +1,36 @@
+/* Clean A4 print: only the notice (or main content), no navigation. */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 12pt;
+  }
+
+  .no-print,
+  header.site,
+  nav,
+  footer.site,
+  .skip-link {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}

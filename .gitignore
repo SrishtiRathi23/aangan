@@ -1,0 +1,12 @@
+node_modules/
+build/
+.svelte-kit/
+coverage/
+test-results/
+playwright-report/
+demo-output/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

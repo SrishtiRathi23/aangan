@@ -1,0 +1,8 @@
+build/
+.svelte-kit/
+coverage/
+test-results/
+playwright-report/
+demo-output/
+package-lock.json
+docs/screens/

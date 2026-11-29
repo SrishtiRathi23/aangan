@@ -1,0 +1,47 @@
+/* Aangan design tokens. "A calm, well-made public service", warmed by one terracotta accent. */
+:root {
+  --bg: #f5f6f4;
+  --surface: #ffffff;
+  --ink: #18211f; /* ~15:1 on --bg */
+  --ink-2: #4b5652; /* >= 7:1 on --bg */
+  --line: #d9ded9;
+  --line-strong: #8a948f; /* 3:1 UI boundary on white */
+  --accent: #9c3d22; /* terracotta, >= 6:1 on white */
+  --accent-ink: #ffffff;
+  --accent-soft: #f6e7e0;
+  --ok: #2f6b4f;
+  --warn-bg: #fff4ec;
+
+  /* Room PM2.5 scale, one hue light to dark. Text colour per step keeps >= 4.5:1. */
+  --band-good: #eef0ec;
+  --band-satisfactory: #f1d9c9;
+  --band-moderate: #e6b08f;
+  --band-poor: #d4876a;
+  --band-very_poor: #a8492c;
+  --band-severe: #6e2414;
+  --band-text-light: #ffffff;
+
+  --font-sans: 'Public Sans', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hi: 'Noto Sans Devanagari', 'Public Sans', system-ui, sans-serif;
+
+  --fs-sm: 0.9375rem; /* 15 */
+  --fs-body: 1.0625rem; /* 17, larger body for older readers */
+  --fs-md: 1.25rem; /* 20 */
+  --fs-lg: 1.5rem; /* 24 */
+  --fs-xl: 2rem; /* 32 */
+  --fs-xxl: 2.5rem; /* 40 */
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 64px;
+
+  --radius: 4px;
+  --rail: 220px;
+  --content: 880px;
+  --target: 44px;
+  --focus: 3px solid var(--ink);
+}
