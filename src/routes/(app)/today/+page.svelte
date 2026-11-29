@@ -2,6 +2,9 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
+  import EmptyState from '#lib/components/EmptyState.svelte';
+  import Glance from '#lib/components/Glance.svelte';
+  import Icon from '#lib/components/Icon.svelte';
   import Meter from '#lib/components/Meter.svelte';
   import SevereNotice from '#lib/components/SevereNotice.svelte';
   import TopThree from '#lib/components/TopThree.svelte';
@@ -32,8 +35,13 @@
 
 {#if !data.place}
   <h1>{t('today.title')}</h1>
-  <p>{t('today.noPlace')}</p>
-  <p><a class="button" href="/setup">{t('today.setupLink')}</a></p>
+  <EmptyState
+    icon="today"
+    title={t('empty.today.title')}
+    text={t('today.noPlace')}
+    href="/setup"
+    action={t('today.setupLink')}
+  />
 {:else if !air}
   <h1>{t('today.title')}: {data.place}</h1>
   <p class="note" role="alert">{t('today.error')}</p>
@@ -50,13 +58,8 @@
       band: t(`band.${air.band}`)
     })}
   </h1>
-  <p class="figures num">
-    <strong>{t('today.pm', { pm: air.pm25 })}</strong>
-    <span aria-hidden="true">·</span>
-    {t('today.who', { x: air.whoMultiple })}
-    <span aria-hidden="true">·</span>
-    <span>{t('today.cig', { n: air.cigarettes })}</span>
-  </p>
+  <Glance {air} {lang} {t} />
+  <p class="figures">{t('today.cig', { n: air.cigarettes })}</p>
   <details class="small">
     <summary>{t('today.cigWhy')}</summary>
     <p>{t('today.cigNote')}</p>
@@ -67,7 +70,7 @@
 
   {#if air.severe}<SevereNotice {t} />{/if}
 
-  <h2>{t('today.why')}</h2>
+  <h2 class="with-icon"><Icon name="wind" />{t('today.why')}</h2>
   <p>
     {t(`stuck.${air.stuck}`, {
       wind: air.weather.windKmh,
@@ -76,11 +79,11 @@
     })}
   </p>
 
-  <h2>{t('today.windows')}</h2>
+  <h2 class="with-icon"><Icon name="window" />{t('today.windows')}</h2>
   <p class="decisive">{windows}</p>
   <Meter hours={air.hourly} cleanest={air.cleanest} {lang} {t} />
 
-  <h2>{t('today.top')}</h2>
+  <h2 class="with-icon"><Icon name="leaf" />{t('today.top')}</h2>
   {#if store.home}
     <TopThree home={store.home} {air} {lang} {t} />
   {:else}
@@ -106,10 +109,7 @@
   }
 
   .figures {
-    font-size: var(--fs-md);
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2);
+    color: var(--ink-2);
   }
 
   .decisive {

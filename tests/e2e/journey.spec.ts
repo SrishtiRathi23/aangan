@@ -25,7 +25,7 @@ test('first visit: setup → Today → Home fix → Swaps challenge → Mohalla 
   // Today
   await expect(page).toHaveURL(/\/today\?lat=/);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Ghaziabad');
-  await expect(page.getByText(/× the WHO guideline/)).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Today at a glance' })).toContainText('WHO guideline');
   await expect(page.getByRole('heading', { name: 'Three things that matter most today' })).toBeVisible();
 
   // Home: open a bedroom and tick the coil fix

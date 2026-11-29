@@ -5,6 +5,7 @@
   import { listSwaps } from '#lib/fixes/swaps.ts';
   import { buildRoomStates } from '#lib/model/home.ts';
   import { roomName } from '#lib/plan/names.ts';
+  import Impact from './Impact.svelte';
   import type { HomeProfile, Lang } from '#lib/schemas/home.ts';
 
   let { home, air, lang, t }: { home: HomeProfile; air: TodayAir; lang: Lang; t: Translate } = $props();
@@ -23,7 +24,8 @@
         key: f.id,
         href: '/home',
         title: t(`fix.${f.kind}`, { hour }),
-        detail: `${roomName({ id: f.roomId, type: f.roomType }, home.rooms, t)}: ${t('fix.effect', { before: f.before, after: f.after, drop: f.before - f.after })}`
+        detail: roomName({ id: f.roomId, type: f.roomType }, home.rooms, t),
+        impact: { before: f.before, after: f.after }
       }));
     const swap = listSwaps(home)[0];
     const swapPick = swap
@@ -32,6 +34,7 @@
             key: swap.id,
             href: '/swaps',
             title: t(`swap.${swap.id}`),
+            impact: null,
             detail:
               swap.co2KgPerWeek === null
                 ? t('swaps.co2None')
@@ -47,7 +50,11 @@
   {#each picks as pick (pick.key)}
     <li>
       <a href={pick.href}>{pick.title}</a>
-      <span class="detail num muted">{pick.detail}</span>
+      <span class="detail">
+        {#if pick.impact}<span class="muted">{pick.detail}</span>
+          <Impact before={pick.impact.before} after={pick.impact.after} {t} />
+        {:else}<strong class="num">{pick.detail}</strong>{/if}
+      </span>
     </li>
   {/each}
 </ol>

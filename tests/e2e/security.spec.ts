@@ -7,7 +7,7 @@ test.describe('without JavaScript', () => {
   test('Today renders from the query string', async ({ page }) => {
     await page.goto(TODAY_URL);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Ghaziabad');
-    await expect(page.getByText(/PM2\.5 \d+ µg\/m³/)).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Today at a glance' })).toContainText('PM2.5 now');
   });
 
   test('Mohalla drafts a message with a plain form post', async ({ page }) => {
