@@ -145,9 +145,15 @@ test('Aangan demo: home-first air coach', async ({ page }) => {
     2500
   );
   await page.getByRole('button', { name: 'What if we stop the mosquito coil tonight?' }).click();
-  await page.locator('.answer p').first().waitFor({ timeout: 30_000 });
-  await page.waitForTimeout(3500);
-  await glide(page, '.answer', 3000);
+  await expect(page.getByRole('button', { name: 'Ask', exact: true })).toBeEnabled({ timeout: 30_000 });
+  await clearCaption(page);
+  await glide(page, '.suggest', 1200, 'start');
+  await page.waitForTimeout(6500);
+  await caption(
+    page,
+    'Gemini picked the right tool and quoted the tested model: the numbers are never invented.',
+    4500
+  );
 
   // 2:05 Hindi and the method
   await page.goto('/today?lat=28.665&lon=77.439&place=Ghaziabad%2C%20Uttar%20Pradesh&lang=hi');

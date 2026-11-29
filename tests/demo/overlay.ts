@@ -73,10 +73,15 @@ export async function card(page: Page, lines: { title: string; sub: string; foot
 }
 
 /** Smoothly scroll an element to the middle of the screen. */
-export async function glide(page: Page, selector: string, settleMs = 1100): Promise<void> {
+export async function glide(
+  page: Page,
+  selector: string,
+  settleMs = 1100,
+  block: 'center' | 'start' = 'center'
+): Promise<void> {
   const target = page.locator(selector).first();
   await target.waitFor();
-  await target.evaluate((el) => el.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  await target.evaluate((el, where) => el.scrollIntoView({ behavior: 'smooth', block: where }), block);
   await page.waitForTimeout(settleMs);
 }
 
