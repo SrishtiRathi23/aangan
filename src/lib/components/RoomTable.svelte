@@ -10,15 +10,15 @@
 
 <div class="legend" role="group" aria-labelledby="legend-title">
   <p id="legend-title" class="small"><strong>{t('home.legend')}</strong> ({t('common.ugm3')})</p>
-  <ul>
+  <ol class="scale">
     {#each bandRanges() as range (range.band)}
       <li>
-        <span class="swatch band-{range.band}" aria-hidden="true"></span>
-        {t(`band.${range.band}`)}
-        <span class="num muted">{range.from}{range.to === null ? '+' : `–${range.to}`}</span>
+        <span class="bar band-{range.band}" aria-hidden="true"></span>
+        <span class="name">{t(`band.${range.band}`)}</span>
+        <span class="range num">{range.from}{range.to === null ? '+' : `–${range.to}`}</span>
       </li>
     {/each}
-  </ul>
+  </ol>
 </div>
 
 <table class="visually-hidden">
@@ -44,25 +44,61 @@
 </table>
 
 <style>
-  .legend ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-4);
+  .legend {
+    margin: var(--s-3) 0 0;
+  }
+
+  .legend p {
+    margin-bottom: var(--s-2);
+  }
+
+  .scale {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     margin: 0;
     padding: 0;
     list-style: none;
     font-size: var(--fs-sm);
   }
 
-  .legend li {
-    display: flex;
-    align-items: center;
-    gap: var(--s-2);
+  .scale li {
+    display: grid;
+    gap: 2px;
+    padding-right: var(--s-2);
   }
 
-  .swatch {
-    width: 18px;
-    height: 18px;
-    border: 1px solid var(--ink);
+  .bar {
+    display: block;
+    height: 14px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .scale li:first-child .bar {
+    border-left: 1px solid var(--ink);
+  }
+
+  .scale li:last-child .bar {
+    border-right: 1px solid var(--ink);
+  }
+
+  .scale li {
+    padding-right: 0;
+  }
+
+  .name {
+    font-weight: 600;
+    padding-right: var(--s-2);
+  }
+
+  .range {
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 600px) {
+    .scale {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--s-3);
+    }
   }
 </style>

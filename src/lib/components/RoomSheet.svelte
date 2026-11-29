@@ -2,6 +2,7 @@
   import type { Translate } from '#lib/i18n/index.ts';
   import type { RankedFix } from '#lib/fixes/rank.ts';
   import type { RoomDelta } from '#lib/model/impact.ts';
+  import Impact from './Impact.svelte';
 
   let {
     name,
@@ -53,9 +54,9 @@
             />
             <span>{t(`fix.${fix.kind}`, { hour })}</span>
           </label>
-          <span class="effect num">
-            {t('fix.effect', { before: fix.before, after: fix.after, drop: fix.before - fix.after })}
-            · {t(`cost.${fix.cost}`)}
+          <span class="effect">
+            <Impact before={fix.before} after={fix.after} {t} />
+            <span class="cost">{t(`cost.${fix.cost}`)}</span>
           </span>
         </li>
       {/each}
@@ -92,6 +93,16 @@
   .after {
     color: var(--ok);
     font-weight: 700;
+  }
+
+  .cost {
+    margin-left: var(--s-3);
+    padding: 0 var(--s-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+    white-space: nowrap;
   }
 
   .effect {

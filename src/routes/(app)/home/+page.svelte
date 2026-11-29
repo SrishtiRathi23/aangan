@@ -1,7 +1,9 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
   import type { TodayAir } from '#lib/air/today.ts';
+  import EmptyState from '#lib/components/EmptyState.svelte';
   import FloorPlan from '#lib/components/FloorPlan.svelte';
+  import HomeSummary from '#lib/components/HomeSummary.svelte';
   import RoomSheet from '#lib/components/RoomSheet.svelte';
   import RoomTable from '#lib/components/RoomTable.svelte';
   import { hourLabel } from '#lib/i18n/index.ts';
@@ -62,7 +64,13 @@
 <p class="muted">{t('home.intro')}</p>
 
 {#if store.ready && !store.home}
-  <p>{t('home.noHome')} <a href="/setup">{t('today.setupLink')}</a></p>
+  <EmptyState
+    icon="home"
+    title={t('empty.home.title')}
+    text={t('empty.home.text')}
+    href="/setup"
+    action={t('today.setupLink')}
+  />
 {:else if airFailed}
   <p class="note" role="alert">{t('today.error')}</p>
 {:else if !view || !store.home}
@@ -72,15 +80,14 @@
     </span>
   </div>
 {:else}
-  <p class="total num" aria-live="polite">
-    {view.activeFixIds.length > 0
-      ? t('home.total', {
-          before: view.impact.home.before,
-          after: view.impact.home.after,
-          n: view.activeFixIds.length
-        })
-      : t('home.totalNone', { pm: view.impact.home.before })}
-  </p>
+  <HomeSummary
+    before={view.impact.home.before}
+    after={view.impact.home.after}
+    pct={view.impact.home.pct}
+    count={view.activeFixIds.length}
+    {t}
+  />
+  <RoomTable rooms={store.home.rooms} results={view.impact.rooms} {t} />
   <h2 class="visually-hidden">{t('home.plan')}</h2>
   <FloorPlan
     rooms={store.home.rooms}
@@ -89,7 +96,6 @@
     onselect={(id) => (selected = id)}
     {t}
   />
-  <RoomTable rooms={store.home.rooms} results={view.impact.rooms} {t} />
 
   {#if selectedRoom}
     {@const result = view.impact.rooms.find((r) => r.id === selectedRoom.id)}
@@ -156,13 +162,6 @@
 <p class="visually-hidden" aria-live="polite">{announcement}</p>
 
 <style>
-  .total {
-    font-size: var(--fs-md);
-    font-weight: 700;
-    padding: var(--s-3) 0;
-    border-bottom: 1px solid var(--line);
-  }
-
   .explain {
     margin: var(--s-5) 0 var(--s-3);
   }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmptyState from '#lib/components/EmptyState.svelte';
   import SwapChallenge from '#lib/components/SwapChallenge.svelte';
   import { CHALLENGE_SWAPS, listSwaps, type SwapId } from '#lib/fixes/swaps.ts';
   import { i18n } from '#lib/i18n/current.svelte.ts';
@@ -24,7 +25,13 @@
 <p class="muted">{t('swaps.intro')}</p>
 
 {#if store.ready && !store.home}
-  <p>{t('home.noHome')} <a href="/setup">{t('today.setupLink')}</a></p>
+  <EmptyState
+    icon="swap"
+    title={t('empty.swaps.title')}
+    text={t('empty.swaps.text')}
+    href="/setup"
+    action={t('today.setupLink')}
+  />
 {:else if store.challenge}
   <SwapChallenge challenge={store.challenge} {swaps} {t} />
 {:else}
@@ -55,7 +62,7 @@
             </label>
           </th>
           <td>{t(`swap.${swap.id}.change`)}</td>
-          <td class="num">
+          <td class="num co2" class:none={swap.co2KgPerWeek === null}>
             {swap.co2KgPerWeek === null ? t('swaps.co2None') : t('swaps.co2Value', { kg: swap.co2KgPerWeek })}
           </td>
           <td>{t(`effort.${swap.effort}`)}</td>
@@ -71,6 +78,20 @@
 {/if}
 
 <style>
+  .co2 {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--ok);
+    white-space: nowrap;
+  }
+
+  .co2.none {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink-2);
+    white-space: normal;
+  }
+
   tr.chosen {
     background: var(--accent-soft);
   }
