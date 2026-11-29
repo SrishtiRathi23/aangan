@@ -46,3 +46,27 @@ test('keyboard: skip link and floor plan rooms are reachable by Tab', async ({ p
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { name: 'Kitchen', level: 2 })).toBeFocused();
 });
+
+test.describe('320 px wide', () => {
+  test.use({ viewport: { width: 320, height: 720 } });
+
+  for (const route of ROUTES) {
+    test(`no horizontal page scroll on ${route}`, async ({ page }) => {
+      await withSavedHome(page);
+      await page.goto(route);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+});
+
+test('top navigation marks the current page', async ({ page }) => {
+  await withSavedHome(page);
+  await page.goto('/swaps');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await expect(nav.getByRole('link', { name: 'Swaps' })).toHaveAttribute('aria-current', 'page');
+  await expect(nav.getByRole('link', { name: 'Today' })).not.toHaveAttribute('aria-current', 'page');
+});
