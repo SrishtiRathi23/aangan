@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { PlaceHit } from '$lib/air/places';
-  import type { Translate } from '$lib/i18n';
-  import type { Place } from '$lib/schemas/home';
+  import type { PlaceHit } from '#lib/air/places.ts';
+  import type { Translate } from '#lib/i18n/index.ts';
+  import type { Place } from '#lib/schemas/home.ts';
 
   let { value = $bindable(), error, t }: { value: Place | null; error: string; t: Translate } = $props();
 

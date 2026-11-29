@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { airResponse, fakeFetch, openMeteoRoutes, weatherResponse } from '$lib/test/fixtures';
+import { airResponse, fakeFetch, openMeteoRoutes, weatherResponse } from '#lib/test/fixtures.ts';
 import { locationKey, TtlCache } from './cache';
 import { fetchAir, fetchWeather, UpstreamError } from './openMeteo';
 import { searchPlaces } from './places';

@@ -1,8 +1,8 @@
 import { fail, type Actions } from '@sveltejs/kit';
 import * as v from 'valibot';
-import { MohallaRequest } from '$lib/schemas/api';
-import { draftMohalla } from '$lib/server/ai/mohalla';
-import { getAiPort } from '$lib/server/ai/runtime';
+import { MohallaRequest } from '#lib/schemas/api.ts';
+import { draftMohalla } from '#lib/server/ai/mohalla.ts';
+import { getAiPort } from '#lib/server/ai/runtime.ts';
 import type { PageServerLoad } from './$types';
 
 /** Pre-select the message language from the UI language. */

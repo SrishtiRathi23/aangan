@@ -1,4 +1,4 @@
-import type { MohallaIssue, Tone } from '$lib/schemas/api';
+import type { MohallaIssue, Tone } from '#lib/schemas/api.ts';
 
 /** Hand-written Mohalla copy used when Gemini is off, slow or returns something invalid. */
 export interface MohallaCopy {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { i18n } from '$lib/i18n/current.svelte';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
 
   const t = $derived(i18n.t);
 </script>

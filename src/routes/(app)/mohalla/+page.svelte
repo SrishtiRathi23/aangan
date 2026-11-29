@@ -1,9 +1,9 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import CopyButton from '$lib/components/CopyButton.svelte';
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { MOHALLA_ISSUES, TONES } from '$lib/schemas/api';
-  import { LANGS } from '$lib/schemas/home';
+  import CopyButton from '#lib/components/CopyButton.svelte';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { MOHALLA_ISSUES, TONES } from '#lib/schemas/api.ts';
+  import { LANGS } from '#lib/schemas/home.ts';
   import type { ActionData, PageData } from './$types';
 
   let { data, form }: { data: PageData; form: ActionData } = $props();

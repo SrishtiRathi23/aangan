@@ -1,5 +1,5 @@
-import type { Translate } from '$lib/i18n';
-import type { RoomType } from '$lib/schemas/home';
+import type { Translate } from '#lib/i18n/index.ts';
+import type { RoomType } from '#lib/schemas/home.ts';
 
 /**
  * Display name for a room: its type, numbered when the home has more than one of that type

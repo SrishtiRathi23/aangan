@@ -1,7 +1,7 @@
 import * as v from 'valibot';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { askPoocho } from '$lib/poocho/client';
-import { sampleHome } from '$lib/test/fixtures';
+import { askPoocho } from '#lib/poocho/client.ts';
+import { sampleHome } from '#lib/test/fixtures.ts';
 import { clearStored, readStored, STORAGE_KEYS, writeStored } from './storage';
 
 class MemoryStorage {

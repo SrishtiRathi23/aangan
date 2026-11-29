@@ -1,10 +1,10 @@
 import { fail, type Actions } from '@sveltejs/kit';
 import * as v from 'valibot';
-import { getTodayAir } from '$lib/air/today';
-import { ExplainRequest } from '$lib/schemas/api';
-import { explainHome } from '$lib/server/ai/explain';
-import { buildHomeModel } from '$lib/server/ai/homeContext';
-import { getAiPort } from '$lib/server/ai/runtime';
+import { getTodayAir } from '#lib/air/today.ts';
+import { ExplainRequest } from '#lib/schemas/api.ts';
+import { explainHome } from '#lib/server/ai/explain.ts';
+import { buildHomeModel } from '#lib/server/ai/homeContext.ts';
+import { getAiPort } from '#lib/server/ai/runtime.ts';
 
 export const actions: Actions = {
   /**

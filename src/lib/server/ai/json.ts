@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import * as v from 'valibot';
-import { TtlCache } from '$lib/air/cache';
+import { TtlCache } from '#lib/air/cache.ts';
 import type { GenAiPort, GenerateRequest } from './port';
 import { withTimeout } from './port';
 

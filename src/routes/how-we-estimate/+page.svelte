@@ -8,9 +8,9 @@
     PM25_PER_CIGARETTE,
     SOURCE_UG_PER_H,
     WHO_PM25_24H
-  } from '$lib/model/constants';
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { store } from '$lib/stores/home.svelte';
+  } from '#lib/model/constants.ts';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { store } from '#lib/stores/home.svelte.ts';
 
   const t = $derived(i18n.t);
   let cleared = $state(false);

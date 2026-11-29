@@ -1,5 +1,5 @@
-import type { MohallaInput } from '$lib/schemas/api';
-import { MohallaDraftSchema, type AiSource, type MohallaDraft } from '$lib/schemas/ai';
+import type { MohallaInput } from '#lib/schemas/api.ts';
+import { MohallaDraftSchema, type AiSource, type MohallaDraft } from '#lib/schemas/ai.ts';
 import { generateValidJson, type JsonCallDeps } from './json';
 import { buildMohallaTurn, MOHALLA_JSON_SCHEMA, MOHALLA_SYSTEM } from './prompts';
 import { MOHALLA_EN, MOHALLA_HI } from './templates';

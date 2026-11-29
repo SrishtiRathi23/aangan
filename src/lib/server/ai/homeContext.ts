@@ -1,9 +1,9 @@
-import type { TodayAir } from '$lib/air/today';
-import type { FixContext } from '$lib/fixes/catalogue';
-import { applyFixes } from '$lib/fixes/catalogue';
-import { buildRoomStates, type RoomState } from '$lib/model/home';
-import { compareStates, type HomeImpact } from '$lib/model/impact';
-import type { HomeProfile } from '$lib/schemas/home';
+import type { TodayAir } from '#lib/air/today.ts';
+import type { FixContext } from '#lib/fixes/catalogue.ts';
+import { applyFixes } from '#lib/fixes/catalogue.ts';
+import { buildRoomStates, type RoomState } from '#lib/model/home.ts';
+import { compareStates, type HomeImpact } from '#lib/model/impact.ts';
+import type { HomeProfile } from '#lib/schemas/home.ts';
 
 /** The home model, evaluated server-side for one request (the client never sends numbers). */
 export interface HomeModel {

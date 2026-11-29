@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Translate } from '$lib/i18n';
-  import { CHALLENGE_DAYS, challengeCo2, challengeStreak, type Swap } from '$lib/fixes/swaps';
-  import { store, type Challenge } from '$lib/stores/home.svelte';
+  import type { Translate } from '#lib/i18n/index.ts';
+  import { CHALLENGE_DAYS, challengeCo2, challengeStreak, type Swap } from '#lib/fixes/swaps.ts';
+  import { store, type Challenge } from '#lib/stores/home.svelte.ts';
 
   let { challenge, swaps, t }: { challenge: Challenge; swaps: Swap[]; t: Translate } = $props();
 

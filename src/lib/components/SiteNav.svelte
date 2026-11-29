@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import type { MessageKey } from '$lib/i18n';
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { store, todayHref } from '$lib/stores/home.svelte';
+  import type { MessageKey } from '#lib/i18n/index.ts';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { store, todayHref } from '#lib/stores/home.svelte.ts';
 
   type Item = { path: string; label: MessageKey; sub?: MessageKey };
 

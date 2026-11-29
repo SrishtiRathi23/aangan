@@ -1,10 +1,10 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fakeFetch, fakePort, openMeteoRoutes, sampleHome } from '$lib/test/fixtures';
-import type { GenAiPort } from '$lib/server/ai/port';
+import { fakeFetch, fakePort, openMeteoRoutes, sampleHome } from '#lib/test/fixtures.ts';
+import type { GenAiPort } from '#lib/server/ai/port.ts';
 
 const ai = vi.hoisted(() => ({ port: null as GenAiPort | null }));
-vi.mock('$lib/server/ai/runtime', () => ({ getAiPort: () => ai.port }));
+vi.mock('#lib/server/ai/runtime.ts', () => ({ getAiPort: () => ai.port }));
 
 const { GET: airGet } = await import('./api/air/+server');
 const { GET: placesGet } = await import('./api/places/+server');

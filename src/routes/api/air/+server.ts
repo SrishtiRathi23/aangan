@@ -1,9 +1,9 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
-import { UpstreamError } from '$lib/air/openMeteo';
-import { getTodayAir } from '$lib/air/today';
-import { LatLonQuery } from '$lib/schemas/api';
-import { AppError, toHttpError } from '$lib/server/errors';
-import { readQuery } from '$lib/server/http';
+import { UpstreamError } from '#lib/air/openMeteo.ts';
+import { getTodayAir } from '#lib/air/today.ts';
+import { LatLonQuery } from '#lib/schemas/api.ts';
+import { AppError, toHttpError } from '#lib/server/errors.ts';
+import { readQuery } from '#lib/server/http.ts';
 
 /** GET /api/air?lat=&lon= : today's outdoor air for the home model (cached 15 min server-side). */
 export const GET: RequestHandler = async ({ url, fetch }) => {

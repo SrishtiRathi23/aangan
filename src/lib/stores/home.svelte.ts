@@ -1,6 +1,6 @@
 import * as v from 'valibot';
-import { CHALLENGE_DAYS, SWAP_IDS, type SwapId } from '$lib/fixes/swaps';
-import { HomeSchema, type HomeProfile } from '$lib/schemas/home';
+import { CHALLENGE_DAYS, SWAP_IDS, type SwapId } from '#lib/fixes/swaps.ts';
+import { HomeSchema, type HomeProfile } from '#lib/schemas/home.ts';
 import { clearStored, readStored, STORAGE_KEYS, writeStored } from './storage';
 
 const FixesSchema = v.pipe(v.array(v.pipe(v.string(), v.maxLength(48))), v.maxLength(60));

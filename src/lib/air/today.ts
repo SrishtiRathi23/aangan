@@ -1,7 +1,7 @@
-import { bandFor, type Band } from '$lib/model/bands';
-import { SEVERE_PM25 } from '$lib/model/constants';
-import { cleanestHour, type CleanestHour, type HourPm } from '$lib/model/hours';
-import { stuckReason, type StuckReason } from '$lib/model/stagnation';
+import { bandFor, type Band } from '#lib/model/bands.ts';
+import { SEVERE_PM25 } from '#lib/model/constants.ts';
+import { cleanestHour, type CleanestHour, type HourPm } from '#lib/model/hours.ts';
+import { stuckReason, type StuckReason } from '#lib/model/stagnation.ts';
 import { locationKey, TtlCache } from './cache';
 import { fetchAir, fetchWeather, type FetchFn, type WeatherNowData } from './openMeteo';
 import { cigaretteEquivalent, whoMultiple } from './who';

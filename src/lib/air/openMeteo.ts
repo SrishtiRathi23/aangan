@@ -1,5 +1,5 @@
 import * as v from 'valibot';
-import type { HourPm } from '$lib/model/hours';
+import type { HourPm } from '#lib/model/hours.ts';
 
 export type FetchFn = typeof fetch;
 

@@ -18,9 +18,9 @@ vi.mock('@google/genai', async (importOriginal) => {
   return { ...real, GoogleGenAI };
 });
 
-vi.mock('$env/dynamic/private', () => ({
-  env: { GOOGLE_CLOUD_PROJECT: 'vendor-test-123', GOOGLE_CLOUD_LOCATION: 'asia-south1', AI_MODE: 'on' }
-}));
+vi.stubEnv('GOOGLE_CLOUD_PROJECT', 'vendor-test-123');
+vi.stubEnv('GOOGLE_CLOUD_LOCATION', 'asia-south1');
+vi.stubEnv('AI_MODE', 'on');
 
 const { createVertexPort } = await import('./port');
 const { getAiPort } = await import('./runtime');

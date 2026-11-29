@@ -4,14 +4,14 @@
   import '@fontsource/public-sans/latin-700.css';
   import '@fontsource/noto-sans-devanagari/devanagari-400.css';
   import '@fontsource/noto-sans-devanagari/devanagari-700.css';
-  import '$lib/styles/tokens.css';
-  import '$lib/styles/base.css';
-  import '$lib/styles/print.css';
+  import '#lib/styles/tokens.css';
+  import '#lib/styles/base.css';
+  import '#lib/styles/print.css';
   import { onMount, type Snippet } from 'svelte';
-  import LangSwitch from '$lib/components/LangSwitch.svelte';
-  import SiteNav from '$lib/components/SiteNav.svelte';
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { store } from '$lib/stores/home.svelte';
+  import LangSwitch from '#lib/components/LangSwitch.svelte';
+  import SiteNav from '#lib/components/SiteNav.svelte';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { store } from '#lib/stores/home.svelte.ts';
 
   let { children }: { children: Snippet } = $props();
 

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { askPoocho } from '$lib/poocho/client';
-  import { store } from '$lib/stores/home.svelte';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { askPoocho } from '#lib/poocho/client.ts';
+  import { store } from '#lib/stores/home.svelte.ts';
 
   type Entry = { question: string; answer: string; at: string };
 

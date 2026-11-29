@@ -1,9 +1,9 @@
 <script lang="ts">
-  import type { Translate } from '$lib/i18n';
-  import { bandFor, bandRanges } from '$lib/model/bands';
-  import type { RoomDelta } from '$lib/model/impact';
-  import { roomName } from '$lib/plan/names';
-  import type { Room } from '$lib/schemas/home';
+  import type { Translate } from '#lib/i18n/index.ts';
+  import { bandFor, bandRanges } from '#lib/model/bands.ts';
+  import type { RoomDelta } from '#lib/model/impact.ts';
+  import { roomName } from '#lib/plan/names.ts';
+  import type { Room } from '#lib/schemas/home.ts';
 
   let { rooms, results, t }: { rooms: Room[]; results: RoomDelta[]; t: Translate } = $props();
 </script>

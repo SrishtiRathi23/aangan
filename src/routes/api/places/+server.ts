@@ -1,9 +1,9 @@
 import { json, type RequestHandler } from '@sveltejs/kit';
-import { UpstreamError } from '$lib/air/openMeteo';
-import { searchPlaces } from '$lib/air/places';
-import { PlacesQuery } from '$lib/schemas/api';
-import { AppError, toHttpError } from '$lib/server/errors';
-import { readQuery } from '$lib/server/http';
+import { UpstreamError } from '#lib/air/openMeteo.ts';
+import { searchPlaces } from '#lib/air/places.ts';
+import { PlacesQuery } from '#lib/schemas/api.ts';
+import { AppError, toHttpError } from '#lib/server/errors.ts';
+import { readQuery } from '#lib/server/http.ts';
 
 /** GET /api/places?q= : up to 5 Indian places for the setup search (cached 24 h server-side). */
 export const GET: RequestHandler = async ({ url, fetch }) => {

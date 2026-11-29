@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Translate } from '$lib/i18n';
+  import type { Translate } from '#lib/i18n/index.ts';
 
   let {
     id,

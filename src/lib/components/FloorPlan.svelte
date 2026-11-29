@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { Translate } from '$lib/i18n';
-  import { bandFor } from '$lib/model/bands';
-  import type { RoomDelta } from '$lib/model/impact';
-  import { layoutPlan } from '$lib/plan/layout';
-  import { roomName } from '$lib/plan/names';
-  import type { Room } from '$lib/schemas/home';
+  import type { Translate } from '#lib/i18n/index.ts';
+  import { bandFor } from '#lib/model/bands.ts';
+  import type { RoomDelta } from '#lib/model/impact.ts';
+  import { layoutPlan } from '#lib/plan/layout.ts';
+  import { roomName } from '#lib/plan/names.ts';
+  import type { Room } from '#lib/schemas/home.ts';
 
   let {
     rooms,

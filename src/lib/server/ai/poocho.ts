@@ -1,10 +1,10 @@
 import type { Content, Part } from '@google/genai';
-import { hourLabel, translator } from '$lib/i18n';
-import { roomName } from '$lib/plan/names';
-import { rankFixes } from '$lib/fixes/rank';
-import type { AiSource } from '$lib/schemas/ai';
-import type { Lang } from '$lib/schemas/home';
-import { availableFixes } from '$lib/fixes/catalogue';
+import { hourLabel, translator } from '#lib/i18n/index.ts';
+import { roomName } from '#lib/plan/names.ts';
+import { rankFixes } from '#lib/fixes/rank.ts';
+import type { AiSource } from '#lib/schemas/ai.ts';
+import type { Lang } from '#lib/schemas/home.ts';
+import { availableFixes } from '#lib/fixes/catalogue.ts';
 import { householdSummary, impactWith, type HomeModel } from './homeContext';
 import { withTimeout, type GenAiPort, type GenerateRequest } from './port';
 import { buildPoochoTurn, POOCHO_SYSTEM } from './prompts';

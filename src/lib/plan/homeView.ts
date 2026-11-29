@@ -1,9 +1,9 @@
-import type { TodayAir } from '$lib/air/today';
-import { applyFixes, type FixContext } from '$lib/fixes/catalogue';
-import { rankFixes, type RankedFix } from '$lib/fixes/rank';
-import { buildRoomStates } from '$lib/model/home';
-import { compareStates, type HomeImpact } from '$lib/model/impact';
-import type { HomeProfile } from '$lib/schemas/home';
+import type { TodayAir } from '#lib/air/today.ts';
+import { applyFixes, type FixContext } from '#lib/fixes/catalogue.ts';
+import { rankFixes, type RankedFix } from '#lib/fixes/rank.ts';
+import { buildRoomStates } from '#lib/model/home.ts';
+import { compareStates, type HomeImpact } from '#lib/model/impact.ts';
+import type { HomeProfile } from '#lib/schemas/home.ts';
 
 export interface HomeView {
   impact: HomeImpact;

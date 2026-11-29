@@ -1,4 +1,4 @@
-import { PM25_PER_CIGARETTE, WHO_PM25_24H } from '$lib/model/constants';
+import { PM25_PER_CIGARETTE, WHO_PM25_24H } from '#lib/model/constants.ts';
 
 /**
  * Outdoor PM2.5 as a multiple of the WHO 2021 24-hour guideline (15 µg/m³).

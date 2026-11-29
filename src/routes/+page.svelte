@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { store, todayHref } from '$lib/stores/home.svelte';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { store, todayHref } from '#lib/stores/home.svelte.ts';
 
   /** First visit goes straight to setup; returning visits open Today. */
   onMount(() => {

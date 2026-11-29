@@ -1,7 +1,7 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit';
-import { toLang } from '$lib/i18n';
-import { AppError, toHttpError } from '$lib/server/errors';
-import { limiterFor, limitGroupFor } from '$lib/server/rateLimit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
+import { toLang } from '#lib/i18n/index.ts';
+import { AppError, toHttpError } from '#lib/server/errors.ts';
+import { limiterFor, limitGroupFor } from '#lib/server/rateLimit.ts';
 
 /** Largest request body accepted, in bytes (also enforced by adapter-node via BODY_SIZE_LIMIT). */
 export const MAX_BODY_BYTES = 4 * 1024;
@@ -80,8 +80,9 @@ export const handle: Handle = async ({ event, resolve }) => {
   return response;
 };
 
-export const handleError: HandleServerError = ({ error, event, status }) => {
-  if (status === 404) return { message: 'Not found' };
+export const handleError: HandleServerError = ({ kind, error, event }) => {
+  // Framework errors (404 and friends) are expected; only unknown errors are logged.
+  if (kind === 'framework') return { message: error.message };
   console.error(
     JSON.stringify({
       id: event.locals.requestId,

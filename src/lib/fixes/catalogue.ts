@@ -1,6 +1,6 @@
-import { AIR_CHANGES, BUSY_HOUR_SHARE, DIY_FILTER_CADR, SOURCE_UG_PER_H } from '$lib/model/constants';
-import type { RoomState } from '$lib/model/home';
-import type { CleanestHour } from '$lib/model/hours';
+import { AIR_CHANGES, BUSY_HOUR_SHARE, DIY_FILTER_CADR, SOURCE_UG_PER_H } from '#lib/model/constants.ts';
+import type { RoomState } from '#lib/model/home.ts';
+import type { CleanestHour } from '#lib/model/hours.ts';
 
 /** Fix kinds, in the order they are applied (later ones see earlier ones' changes). */
 export const FIX_KINDS = [

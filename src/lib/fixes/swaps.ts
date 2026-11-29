@@ -1,5 +1,5 @@
-import { CARPOOL_SIZE, CO2_KG_PER_KM, ERRAND_KM_SAVED_PER_WEEK } from '$lib/model/constants';
-import type { HomeProfile } from '$lib/schemas/home';
+import { CARPOOL_SIZE, CO2_KG_PER_KM, ERRAND_KM_SAVED_PER_WEEK } from '#lib/model/constants.ts';
+import type { HomeProfile } from '#lib/schemas/home.ts';
 
 export const SWAP_IDS = [
   'car_to_metro',

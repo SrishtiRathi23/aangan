@@ -1,7 +1,7 @@
-import { translator } from '$lib/i18n';
-import { ExplanationSchema, type AiSource, type Explanation } from '$lib/schemas/ai';
-import type { Lang } from '$lib/schemas/home';
-import type { HomeImpact } from '$lib/model/impact';
+import { translator } from '#lib/i18n/index.ts';
+import { ExplanationSchema, type AiSource, type Explanation } from '#lib/schemas/ai.ts';
+import type { Lang } from '#lib/schemas/home.ts';
+import type { HomeImpact } from '#lib/model/impact.ts';
 import { householdSummary, impactWith, type HomeModel } from './homeContext';
 import { generateValidJson, type JsonCallDeps } from './json';
 import { buildExplainTurn, EXPLAIN_JSON_SCHEMA, EXPLAIN_SYSTEM } from './prompts';

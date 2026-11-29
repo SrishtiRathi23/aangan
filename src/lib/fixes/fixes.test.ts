@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { AIR_CHANGES, BUSY_HOUR_SHARE, DIY_FILTER_CADR, SOURCE_UG_PER_H } from '$lib/model/constants';
-import { buildRoomStates, evaluateRooms } from '$lib/model/home';
-import { sampleAir, sampleHome } from '$lib/test/fixtures';
+import { AIR_CHANGES, BUSY_HOUR_SHARE, DIY_FILTER_CADR, SOURCE_UG_PER_H } from '#lib/model/constants.ts';
+import { buildRoomStates, evaluateRooms } from '#lib/model/home.ts';
+import { sampleAir, sampleHome } from '#lib/test/fixtures.ts';
 import { applyFixes, availableFixes, fixCost, fixId, parseFixId, type FixContext } from './catalogue';
 import { needsExtraCare, rankFixes } from './rank';
 import { challengeCo2, challengeStreak, commuteSaving, listSwaps, weeklyKm } from './swaps';

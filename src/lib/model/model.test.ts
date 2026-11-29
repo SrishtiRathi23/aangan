@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sampleAir, sampleHome } from '$lib/test/fixtures';
+import { sampleAir, sampleHome } from '#lib/test/fixtures.ts';
 import { bandFor, bandRanges, bandUsesLightText } from './bands';
 import { AIR_CHANGES, BUSY_HOUR_SHARE, CHIMNEY_CAPTURE, SOURCE_UG_PER_H } from './constants';
 import { buildRoomStates, evaluateRooms, homeAverage } from './home';

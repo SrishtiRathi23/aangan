@@ -1,4 +1,4 @@
-import type { Lang } from '$lib/schemas/home';
+import type { Lang } from '#lib/schemas/home.ts';
 import { en, type MessageKey, type Messages } from './en';
 import { hi } from './hi';
 

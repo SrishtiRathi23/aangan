@@ -1,5 +1,5 @@
-import type { Lang } from '$lib/schemas/home';
-import type { MohallaInput } from '$lib/schemas/api';
+import type { Lang } from '#lib/schemas/home.ts';
+import type { MohallaInput } from '#lib/schemas/api.ts';
 
 /** Bump when any system instruction changes; recorded in docs/decisions.md. */
 export const PROMPT_VERSION = '2026-11-29.1';

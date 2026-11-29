@@ -1,5 +1,5 @@
-import { DEFAULT_CADR, ROOM_SIZES } from '$lib/model/constants';
-import { parseHome, type HomeProfile, type Place, type Room, type RoomType } from '$lib/schemas/home';
+import { DEFAULT_CADR, ROOM_SIZES } from '#lib/model/constants.ts';
+import { parseHome, type HomeProfile, type Place, type Room, type RoomType } from '#lib/schemas/home.ts';
 
 export type SizeKey = keyof typeof ROOM_SIZES;
 

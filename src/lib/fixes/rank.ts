@@ -1,7 +1,7 @@
-import type { RoomState } from '$lib/model/home';
-import { evaluateRooms } from '$lib/model/home';
-import { compareStates } from '$lib/model/impact';
-import type { People, RoomType } from '$lib/schemas/home';
+import type { RoomState } from '#lib/model/home.ts';
+import { evaluateRooms } from '#lib/model/home.ts';
+import { compareStates } from '#lib/model/impact.ts';
+import type { People, RoomType } from '#lib/schemas/home.ts';
 import { applyFixes, availableFixes, type FixContext, type FixCost, type FixKind } from './catalogue';
 
 export interface RankedFix {

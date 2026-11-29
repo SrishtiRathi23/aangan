@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { en } from '$lib/i18n/en';
-import { hi } from '$lib/i18n/hi';
-import { fill, hourLabel, shortDate, toLang, translator } from '$lib/i18n';
+import { en } from '#lib/i18n/en.ts';
+import { hi } from '#lib/i18n/hi.ts';
+import { fill, hourLabel, shortDate, toLang, translator } from '#lib/i18n/index.ts';
 import {
   addRoom,
   defaultDraft,
@@ -10,8 +10,8 @@ import {
   removeRoom,
   retypeRoom,
   sizeKeyFor
-} from '$lib/setup/draft';
-import { sampleAir, sampleHome } from '$lib/test/fixtures';
+} from '#lib/setup/draft.ts';
+import { sampleAir, sampleHome } from '#lib/test/fixtures.ts';
 import { homeView } from './homeView';
 import { layoutPlan, rowCount, splitRows } from './layout';
 import { roomName } from './names';

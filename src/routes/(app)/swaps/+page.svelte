@@ -1,8 +1,8 @@
 <script lang="ts">
-  import SwapChallenge from '$lib/components/SwapChallenge.svelte';
-  import { CHALLENGE_SWAPS, listSwaps, type SwapId } from '$lib/fixes/swaps';
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { store } from '$lib/stores/home.svelte';
+  import SwapChallenge from '#lib/components/SwapChallenge.svelte';
+  import { CHALLENGE_SWAPS, listSwaps, type SwapId } from '#lib/fixes/swaps.ts';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { store } from '#lib/stores/home.svelte.ts';
 
   const t = $derived(i18n.t);
   const swaps = $derived(store.home ? listSwaps(store.home) : []);

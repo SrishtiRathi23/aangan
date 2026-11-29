@@ -1,14 +1,14 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { onMount, tick } from 'svelte';
-  import HabitFields from '$lib/components/HabitFields.svelte';
-  import PlaceSearch from '$lib/components/PlaceSearch.svelte';
-  import RoomRows from '$lib/components/RoomRows.svelte';
-  import StepNav from '$lib/components/StepNav.svelte';
-  import Stepper from '$lib/components/Stepper.svelte';
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { defaultDraft, finishDraft, type Draft } from '$lib/setup/draft';
-  import { store, todayHref } from '$lib/stores/home.svelte';
+  import HabitFields from '#lib/components/HabitFields.svelte';
+  import PlaceSearch from '#lib/components/PlaceSearch.svelte';
+  import RoomRows from '#lib/components/RoomRows.svelte';
+  import StepNav from '#lib/components/StepNav.svelte';
+  import Stepper from '#lib/components/Stepper.svelte';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { defaultDraft, finishDraft, type Draft } from '#lib/setup/draft.ts';
+  import { store, todayHref } from '#lib/stores/home.svelte.ts';
 
   let step = $state(1);
   let draft = $state<Draft>(defaultDraft());

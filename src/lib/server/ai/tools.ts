@@ -1,8 +1,8 @@
 import { Type, type FunctionDeclaration } from '@google/genai';
 import * as v from 'valibot';
-import { applyFixes, availableFixes, parseFixId } from '$lib/fixes/catalogue';
-import { evaluateRooms } from '$lib/model/home';
-import { compareStates } from '$lib/model/impact';
+import { applyFixes, availableFixes, parseFixId } from '#lib/fixes/catalogue.ts';
+import { evaluateRooms } from '#lib/model/home.ts';
+import { compareStates } from '#lib/model/impact.ts';
 import { impactWith, type HomeModel } from './homeContext';
 
 /** Functions Gemini may call. Each one runs the tested indoor model; none of them touch the network. */

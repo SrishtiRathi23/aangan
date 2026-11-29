@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { TodayAir } from '$lib/air/today';
-  import { hourLabel, type Translate } from '$lib/i18n';
-  import { rankFixes } from '$lib/fixes/rank';
-  import { listSwaps } from '$lib/fixes/swaps';
-  import { buildRoomStates } from '$lib/model/home';
-  import { roomName } from '$lib/plan/names';
-  import type { HomeProfile, Lang } from '$lib/schemas/home';
+  import type { TodayAir } from '#lib/air/today.ts';
+  import { hourLabel, type Translate } from '#lib/i18n/index.ts';
+  import { rankFixes } from '#lib/fixes/rank.ts';
+  import { listSwaps } from '#lib/fixes/swaps.ts';
+  import { buildRoomStates } from '#lib/model/home.ts';
+  import { roomName } from '#lib/plan/names.ts';
+  import type { HomeProfile, Lang } from '#lib/schemas/home.ts';
 
   let { home, air, lang, t }: { home: HomeProfile; air: TodayAir; lang: Lang; t: Translate } = $props();
 

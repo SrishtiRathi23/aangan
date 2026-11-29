@@ -3,7 +3,7 @@ import { readAiConfig } from './env';
 import { AppError, badRequest, toHttpError } from './errors';
 import { assertSameOrigin, readJson, readQuery } from './http';
 import { LIMITS, limiterFor, limitGroupFor, RateLimiter } from './rateLimit';
-import { LatLonQuery, MohallaRequest } from '$lib/schemas/api';
+import { LatLonQuery, MohallaRequest } from '#lib/schemas/api.ts';
 
 describe('readAiConfig', () => {
   it('enables AI only with a project and AI_MODE on', () => {

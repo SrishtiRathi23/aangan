@@ -1,6 +1,6 @@
 import * as v from 'valibot';
 import { describe, expect, it } from 'vitest';
-import { sampleHome } from '$lib/test/fixtures';
+import { sampleHome } from '#lib/test/fixtures.ts';
 import { ExplanationSchema, MohallaDraftSchema } from './ai';
 import { LatLonQuery, MohallaRequest, PlacesQuery, PoochoRequest } from './api';
 import { HomeSchema, parseHome } from './home';

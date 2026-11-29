@@ -1,11 +1,11 @@
 import type { RequestHandler } from '@sveltejs/kit';
-import { getTodayAir } from '$lib/air/today';
-import { PoochoRequest } from '$lib/schemas/api';
-import { toHttpError } from '$lib/server/errors';
-import { assertSameOrigin, readJson } from '$lib/server/http';
-import { buildHomeModel, type HomeModel } from '$lib/server/ai/homeContext';
-import { answerPoocho } from '$lib/server/ai/poocho';
-import { getAiPort } from '$lib/server/ai/runtime';
+import { getTodayAir } from '#lib/air/today.ts';
+import { PoochoRequest } from '#lib/schemas/api.ts';
+import { toHttpError } from '#lib/server/errors.ts';
+import { assertSameOrigin, readJson } from '#lib/server/http.ts';
+import { buildHomeModel, type HomeModel } from '#lib/server/ai/homeContext.ts';
+import { answerPoocho } from '#lib/server/ai/poocho.ts';
+import { getAiPort } from '#lib/server/ai/runtime.ts';
 
 /** Build the home model when a home was sent and its air can be fetched; otherwise answer without it. */
 async function modelFor(home: HomeModel['home'] | null, fetchFn: typeof fetch): Promise<HomeModel | null> {

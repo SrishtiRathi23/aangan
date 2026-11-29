@@ -1,4 +1,4 @@
-import type { HomeProfile, Room, RoomType } from '$lib/schemas/home';
+import type { HomeProfile, Room, RoomType } from '#lib/schemas/home.ts';
 import { AIR_CHANGES, BUSY_HOUR_SHARE, CHIMNEY_CAPTURE, SOURCE_UG_PER_H } from './constants';
 import type { CleanestHour } from './hours';
 import { indoorPm25, roomVolume, volumeWeightedAverage, type RoomAir, type SourceKey } from './indoor';

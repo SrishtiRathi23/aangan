@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { hourLabel, type Translate } from '$lib/i18n';
-  import type { Lang } from '$lib/schemas/home';
-  import { bandFor } from '$lib/model/bands';
-  import type { CleanestHour, HourPm } from '$lib/model/hours';
+  import { hourLabel, type Translate } from '#lib/i18n/index.ts';
+  import type { Lang } from '#lib/schemas/home.ts';
+  import { bandFor } from '#lib/model/bands.ts';
+  import type { CleanestHour, HourPm } from '#lib/model/hours.ts';
 
   let {
     hours,

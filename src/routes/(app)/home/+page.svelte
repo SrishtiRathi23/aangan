@@ -1,14 +1,14 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import type { TodayAir } from '$lib/air/today';
-  import FloorPlan from '$lib/components/FloorPlan.svelte';
-  import RoomSheet from '$lib/components/RoomSheet.svelte';
-  import RoomTable from '$lib/components/RoomTable.svelte';
-  import { hourLabel } from '$lib/i18n';
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { homeView } from '$lib/plan/homeView';
-  import { roomName } from '$lib/plan/names';
-  import { store } from '$lib/stores/home.svelte';
+  import type { TodayAir } from '#lib/air/today.ts';
+  import FloorPlan from '#lib/components/FloorPlan.svelte';
+  import RoomSheet from '#lib/components/RoomSheet.svelte';
+  import RoomTable from '#lib/components/RoomTable.svelte';
+  import { hourLabel } from '#lib/i18n/index.ts';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { homeView } from '#lib/plan/homeView.ts';
+  import { roomName } from '#lib/plan/names.ts';
+  import { store } from '#lib/stores/home.svelte.ts';
   import type { ActionData } from './$types';
 
   let { form }: { form: ActionData } = $props();

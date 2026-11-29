@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Translate } from '$lib/i18n';
-  import { COOKING_FUELS, INCENSE_FREQUENCIES, TRAVEL_MODES } from '$lib/schemas/home';
-  import type { Draft } from '$lib/setup/draft';
+  import type { Translate } from '#lib/i18n/index.ts';
+  import { COOKING_FUELS, INCENSE_FREQUENCIES, TRAVEL_MODES } from '#lib/schemas/home.ts';
+  import type { Draft } from '#lib/setup/draft.ts';
 
   let { draft = $bindable(), t }: { draft: Draft; t: Translate } = $props();
 

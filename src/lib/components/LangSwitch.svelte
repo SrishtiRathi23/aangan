@@ -1,6 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { i18n } from '$lib/i18n/current.svelte';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
 
   /** A plain link (works without JavaScript): `?lang=` sets the language cookie on the server. */
   const other = $derived(i18n.lang === 'en' ? 'hi' : 'en');

@@ -2,12 +2,12 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { onMount } from 'svelte';
-  import Meter from '$lib/components/Meter.svelte';
-  import SevereNotice from '$lib/components/SevereNotice.svelte';
-  import TopThree from '$lib/components/TopThree.svelte';
-  import { hourLabel, shortDate } from '$lib/i18n';
-  import { i18n } from '$lib/i18n/current.svelte';
-  import { store, todayHref } from '$lib/stores/home.svelte';
+  import Meter from '#lib/components/Meter.svelte';
+  import SevereNotice from '#lib/components/SevereNotice.svelte';
+  import TopThree from '#lib/components/TopThree.svelte';
+  import { hourLabel, shortDate } from '#lib/i18n/index.ts';
+  import { i18n } from '#lib/i18n/current.svelte.ts';
+  import { store, todayHref } from '#lib/stores/home.svelte.ts';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();

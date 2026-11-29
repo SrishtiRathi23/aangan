@@ -1,4 +1,4 @@
-import type { HomeProfile, Lang } from '$lib/schemas/home';
+import type { HomeProfile, Lang } from '#lib/schemas/home.ts';
 
 export interface AskInput {
   question: string;

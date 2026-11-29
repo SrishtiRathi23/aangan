@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { TtlCache } from '$lib/air/cache';
-import { fakePort, readStream, sampleAir, sampleHome } from '$lib/test/fixtures';
+import { TtlCache } from '#lib/air/cache.ts';
+import { fakePort, readStream, sampleAir, sampleHome } from '#lib/test/fixtures.ts';
 import { explainHome, templateExplanation } from './explain';
 import { buildHomeModel, householdSummary, impactWith } from './homeContext';
 import { generateValidJson, hashKey } from './json';
@@ -9,7 +9,7 @@ import { answerPoocho, ANSWER_MAX_CHARS, cappedStream, fallbackAnswer, poochoCon
 import { SAFETY_SETTINGS, toSdkConfig, withTimeout } from './port';
 import { buildPoochoTurn, POOCHO_SYSTEM, sanitiseQuestion } from './prompts';
 import { runTool } from './tools';
-import { ExplanationSchema } from '$lib/schemas/ai';
+import { ExplanationSchema } from '#lib/schemas/ai.ts';
 
 const model = () => buildHomeModel(sampleHome(), sampleAir());
 const freshCache = () => new TtlCache<unknown>(60_000, 50);

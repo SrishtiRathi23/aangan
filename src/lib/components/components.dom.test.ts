@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
-import { translator } from '$lib/i18n';
-import type { RankedFix } from '$lib/fixes/rank';
-import { homeView } from '$lib/plan/homeView';
-import { sampleAir, sampleHome } from '$lib/test/fixtures';
+import { translator } from '#lib/i18n/index.ts';
+import type { RankedFix } from '#lib/fixes/rank.ts';
+import { homeView } from '#lib/plan/homeView.ts';
+import { sampleAir, sampleHome } from '#lib/test/fixtures.ts';
 import FloorPlan from './FloorPlan.svelte';
 import Meter from './Meter.svelte';
 import RoomSheet from './RoomSheet.svelte';

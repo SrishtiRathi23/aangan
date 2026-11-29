@@ -1,6 +1,6 @@
-import { summariseToday, type TodayAir } from '$lib/air/today';
-import type { GenAiPort, GenerateRequest, GenerateResult } from '$lib/server/ai/port';
-import type { HomeProfile } from '$lib/schemas/home';
+import { summariseToday, type TodayAir } from '#lib/air/today.ts';
+import type { GenAiPort, GenerateRequest, GenerateResult } from '#lib/server/ai/port.ts';
+import type { HomeProfile } from '#lib/schemas/home.ts';
 
 /** Kavita's 2BHK in Ghaziabad (the PRD persona): gas without chimney, daily agarbatti, coil, broom. */
 export function sampleHome(overrides: Partial<HomeProfile> = {}): HomeProfile {

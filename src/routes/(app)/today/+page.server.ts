@@ -1,6 +1,6 @@
 import * as v from 'valibot';
-import { getTodayAir } from '$lib/air/today';
-import { LatLonQuery } from '$lib/schemas/api';
+import { getTodayAir } from '#lib/air/today.ts';
+import { LatLonQuery } from '#lib/schemas/api.ts';
 import type { PageServerLoad } from './$types';
 
 const PlaceName = v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(80));

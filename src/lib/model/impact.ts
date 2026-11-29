@@ -1,4 +1,4 @@
-import type { RoomType } from '$lib/schemas/home';
+import type { RoomType } from '#lib/schemas/home.ts';
 import { evaluateRooms, homeAverage, type RoomState } from './home';
 
 export interface RoomDelta {

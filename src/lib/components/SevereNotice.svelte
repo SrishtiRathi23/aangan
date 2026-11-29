@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Translate } from '$lib/i18n';
+  import type { Translate } from '#lib/i18n/index.ts';
 
   let { t }: { t: Translate } = $props();
   const items = ['severe.1', 'severe.2', 'severe.3', 'severe.4', 'severe.5'] as const;

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import type { Translate } from '$lib/i18n';
-  import type { RankedFix } from '$lib/fixes/rank';
-  import type { RoomDelta } from '$lib/model/impact';
+  import type { Translate } from '#lib/i18n/index.ts';
+  import type { RankedFix } from '#lib/fixes/rank.ts';
+  import type { RoomDelta } from '#lib/model/impact.ts';
 
   let {
     name,

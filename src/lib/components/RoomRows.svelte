@@ -1,8 +1,8 @@
 <script lang="ts">
-  import type { Translate } from '$lib/i18n';
-  import { ROOM_SIZES } from '$lib/model/constants';
-  import { ROOM_TYPES, type RoomType } from '$lib/schemas/home';
-  import { addRoom, removeRoom, retypeRoom, sizeKeyFor, type Draft, type SizeKey } from '$lib/setup/draft';
+  import type { Translate } from '#lib/i18n/index.ts';
+  import { ROOM_SIZES } from '#lib/model/constants.ts';
+  import { ROOM_TYPES, type RoomType } from '#lib/schemas/home.ts';
+  import { addRoom, removeRoom, retypeRoom, sizeKeyFor, type Draft, type SizeKey } from '#lib/setup/draft.ts';
 
   let { draft = $bindable(), t }: { draft: Draft; t: Translate } = $props();
 
