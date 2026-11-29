@@ -122,6 +122,11 @@
       display: none;
     }
 
+    caption {
+      display: block;
+      width: 100%;
+    }
+
     td {
       border: 0;
       padding-top: 0;
